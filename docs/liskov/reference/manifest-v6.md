@@ -47,7 +47,7 @@ V6 is installed but authorized by no production handler generation, and nothing
 is released or immutable until a generation lists the schema pair. The release
 digests below stay unpinned until then. The merged clients, helper, provider
 and signer are a different list: each row is a source that exists now. The
-signer commit is in tag `v0.3.0`. The other commits are in no release tag.
+signer commit is in tag `v0.3.1`. The other commits are in no release tag.
 Every released artifact is pinned when V6 is released.
 
 | Artifact | Status |
@@ -64,7 +64,7 @@ Every released artifact is pinned when V6 is released.
 | Console `slipway-ui` | `b7a6633077ac18d170c4efcd588eaa88521b401b`. The package version is `0.0.0`, and the repository has no release tag | Pinned when V6 is released |
 | Cargo runtime helper `liskov-runtime-cargo` | `634ffcfab2b6d5dcc751dcbb3edec92cbf682ce5`. `Cargo.toml` says `0.12.2`; tag `v0.12.2` does not contain this commit. `src/discovery.rs` requests Tailscale discovery with `discoveryVersion` 1 | Pinned when V6 is released |
 | Tailscale provider client | Pinned by liskov-rs `4526233012b28c33a849e8f1cb1ddac220ccf179` at `crates/liskov-runtime-ssh/src/provider_clients.rs`: repository `proof-computer/tailscale`, tag `v1.98.10-liskov.1`, descriptor `tailscale-aarch64-1.98.10-liskov.1` | Pinned when V6 is released |
-| Self-custody signer `liskov-self-custody-signer` | `55ca4f083445e770468e01b66e6d7cfb58913011`. The crate version is `0.3.0`; tag `v0.3.0` contains this commit | Pinned when V6 is released |
+| Self-custody signer `liskov-self-custody-signer` | `90193c0a33d726482ab91d84f18c66211048f9e7`. The crate version is `0.3.1`; tag `v0.3.1` contains this commit | Pinned when V6 is released |
 
 `proof liskov application manifest validate` evaluates a local file with the
 CLI's vendored policy bundle, which supports Manifest and Policy V6 for local

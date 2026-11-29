@@ -1,6 +1,6 @@
 {
   "schema": "proof.liskov.docs-v6-candidate-contract.v1",
-  "verifiedAt": "2026-11-27",
+  "verifiedAt": "2026-11-29",
   "documentationMode": "candidate",
   "availability": "not_released",
   "releaseToggle": null,
@@ -11,7 +11,7 @@
     "liskov-rs": "4526233012b28c33a849e8f1cb1ddac220ccf179",
     "liskov-examples": "5e2666f865556abe7e85f3fe724adc4f7b6db2af",
     "liskov-runtime-cargo": "634ffcfab2b6d5dcc751dcbb3edec92cbf682ce5",
-    "liskov-self-custody-signer": "55ca4f083445e770468e01b66e6d7cfb58913011"
+    "liskov-self-custody-signer": "90193c0a33d726482ab91d84f18c66211048f9e7"
   },
   "pages": {
     "unlisted": [
@@ -80,13 +80,13 @@
     "signer": {
       "repository": "proof-computer/liskov-self-custody-signer",
       "package": "liskov-self-custody-signer",
-      "sourceCommit": "55ca4f083445e770468e01b66e6d7cfb58913011",
-      "sourceVersion": "0.3.0",
+      "sourceCommit": "90193c0a33d726482ab91d84f18c66211048f9e7",
+      "sourceVersion": "0.3.1",
       "sourceVersionPath": "crates/liskov-self-custody-signer/Cargo.toml",
       "ownerPath": "crates/liskov-self-custody-signer/Cargo.toml",
       "releasedRefContainingCommit": null,
-      "nearestTag": "v0.3.0",
-      "nearestTagCommit": "a5ccfa05ddc7122e0be9525700482b8143d16afb",
+      "nearestTag": "v0.3.1",
+      "nearestTagCommit": "216edc63b090564d7c227d1a6a8d71b823af3886",
       "nearestTagContainsSource": true
     }
   },
