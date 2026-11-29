@@ -154,8 +154,9 @@ lag and the last signature.
 The `version` column can show `(update recommended)`, `(update required)` or
 `(unknown)` after the version. The `Signer version: minimum` line gives the
 supported minimum and adds `required from` with the date when one is set.
-An outdated signer can keep signing. A signer below the minimum may stop
-signing at an Acurast runtime upgrade until you update or restart it.
+An outdated signer can keep signing. A signer below the minimum lacks a fix
+the minimum carries. Releases before `v0.3.0` also stop signing at an
+Acurast runtime upgrade until restarted.
 
 **Standing** is the first of these that applies:
 
@@ -209,8 +210,8 @@ again with the same request ID after checking that the registration still
 exists on chain. Ambiguous requests and requests rejected by the signer
 stay held.
 
-The merged signer daemon is `liskov-self-custody-signer` `0.3.0` at
-`55ca4f083445e770468e01b66e6d7cfb58913011`. Tag `v0.3.0` contains that
+The merged signer daemon is `liskov-self-custody-signer` `0.3.1` at
+`90193c0a33d726482ab91d84f18c66211048f9e7`. Tag `v0.3.1` contains that
 commit. A released signer artifact is pinned when V6 is released.
 
 ## 5. Write and validate the V6 manifest
