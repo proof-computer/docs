@@ -171,6 +171,17 @@ for the accepted mode boundaries.
    [support bundle](./support.md) and contact support if progress stays blocked.
    Repeated publishing, Run, or retry does not prove recovery.
 
+A runtime that stopped responding during startup is a separate release-gated
+case. The runtime was contacted and never became Ready. After three attempts
+in a row with no successful start, automatic replacement pauses until a
+runtime starts successfully. Activity says "Runtime has stopped responding
+during startup on three attempts in a row — automatic replacement is paused
+until a runtime starts successfully." Coverage says "Startup stalled three
+times; replacement paused". Publishing the Application again does not clear
+that pause. A runtime that starts successfully does. The recovery creates no
+customer Hold. See
+[replacement custody](../concepts/replacement-custody.md#bootstrap-stall-in-retained-v5-jobs-release-gated).
+
 ## Execution report was not filed
 
 If a managed row says **Not billed — no report filed**, the strict report

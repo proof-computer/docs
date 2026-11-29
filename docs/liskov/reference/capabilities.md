@@ -77,6 +77,7 @@ This page is the availability owner. Guides contain only supported recipes.
 | Runtime replace-after-failure | Internal; v1 waits for scheduled end |
 | Native finalized chain-failure recovery | Internal; release-gated. Continuous recovery is the first delivery scope, not a released customer capability. The accepted once/interval design uses only the original remaining run window and separately awaits implementation and release. Observation alone authorizes no additional spend; no global activation is promised |
 | Early replacement of a retained V5 job that never makes signed contact | Release-gated v1; the bounded recovery path is not a supported customer capability yet |
+| Early replacement of a retained V5 job whose runtime stops responding during startup | Release-gated v1; the bounded recovery path is not a supported customer capability yet |
 
 ## Operation, money, and custody
 
