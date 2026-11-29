@@ -2887,8 +2887,32 @@ check(combined.includes('UPTIME_PROBER_TG_BOT_TOKEN'), 'Uptime Prober secret des
 
 // Bounded first-contact recovery keeps its release gate and exact-pin boundary.
 const firstContactRecoveryPage = readFileSync(join(docsRoot, 'concepts/replacement-custody.md'), 'utf8');
-check(firstContactRecoveryPage.includes('no implicit fallback'), 'first-contact recovery omits exact-pin refusal');
-check(firstContactRecoveryPage.includes('verify output from the successor workload'), 'first-contact recovery confuses submission with workload success');
+const neverContactedConcept = firstContactRecoveryPage
+  .split('### Never-contacted retained V5 jobs (release-gated)\n')[1]
+  ?.split('\n### Bootstrap stall in retained V5 jobs (release-gated)\n')[0] ?? '';
+check(neverContactedConcept.includes('no implicit fallback'), 'first-contact recovery omits exact-pin refusal');
+check(neverContactedConcept.includes('verify output from the successor workload'), 'first-contact recovery confuses submission with workload success');
+
+// BKLG-20261117-uixl: bootstrap-stall recovery stays release-gated. The
+// concepts section quotes the merged Activity and Coverage sentences.
+// Promotion waits for a later packet after the live readback.
+const bootstrapStallConcept = firstContactRecoveryPage
+  .split('### Bootstrap stall in retained V5 jobs (release-gated)\n')[1]
+  ?.split('\nThe core distinction is simple:')[0] ?? '';
+const bootstrapStallNormalized = bootstrapStallConcept.replace(/\*\*/g, '').replace(/\s+/g, ' ');
+check(bootstrapStallConcept.includes('release-gated'),
+  'bootstrap stall section loses release-gated');
+check(bootstrapStallConcept.includes('no implicit fallback'),
+  'bootstrap stall section loses no implicit fallback');
+check(bootstrapStallNormalized.includes('three attempts in a row'),
+  'bootstrap stall section loses the limit of three');
+check(bootstrapStallNormalized.includes('creates no customer Hold'),
+  'bootstrap stall section does not say that no Hold is created');
+const bootstrapStallCapability = capabilitiesPage.split('\n').find((line) =>
+  line.startsWith('| Early replacement of a retained V5 job whose runtime stops responding during startup |')) ?? '';
+check(bootstrapStallCapability.includes('Release-gated v1')
+  && bootstrapStallCapability.includes('not a supported customer capability yet'),
+  'bootstrap stall capability row promotes availability or drops the release gate');
 
 // BKLG-20261020-fhse: ADR-0241/0242 prepare a contract, not a live capability.
 // The researched owner SHA is evidence of the source boundary only. Promotion

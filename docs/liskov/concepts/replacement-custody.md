@@ -125,5 +125,45 @@ for the recovery reason, then verify output from the successor workload. A
 fleet-ingest deferral means Liskov cannot yet prove contact collection is
 healthy; repeatedly republishing the Application does not establish that proof.
 
+### Bootstrap stall in retained V5 jobs (release-gated)
+
+The accepted retained V5 behavior permits one early replacement when a runtime
+was contacted, never became Ready, and then stays silent for five minutes.
+Liskov first requires a verified contact elsewhere in its fleet within the
+previous two minutes. If that ingest check is unproven, recovery waits without
+another reserve.
+
+The replacement still uses the existing spend limits and placement checks.
+An exact processor pin has no implicit fallback: when that processor is
+excluded and no allowed alternative remains, Liskov waits without another
+reserve. Liskov does not choose the processor that stopped responding for that
+replacement. If the same processor stops responding during startup again
+within 24 hours, Liskov keeps that processor out of later placements. The
+original job keeps its own scheduled window and financial closeout. Silence
+is not proof that your code failed. This recovery creates no customer Hold.
+Ordinary renewal continues.
+
+When released, Activity and Coverage use these words. At the trigger, Activity
+says "Runtime stopped responding during startup — starting a replacement."
+Coverage shows **Recovering**, with "Startup stalled; replacement in
+progress." Activity's other sentences are:
+
+- "Runtime stopped responding during startup — replacement waiting on launch pacing until 08:20 UTC." The clock time is the one Activity shows for that wait.
+- "Runtime has stopped responding during startup on three attempts in a row — automatic replacement is paused until a runtime starts successfully."
+- "Runtime stopped responding during startup — replacement waiting on contact ingest."
+- "Runtime stopped responding during startup — no replacement: the Application's run window has ended."
+- "Runtime stopped responding during startup — no further replacement for this window."
+- "Runtime stopped responding during startup — left for inspection."
+
+At that limit, automatic replacement pauses until a runtime starts
+successfully. Coverage then says "Startup stalled three times; replacement
+paused". Publishing the Application again does not clear that pause. A
+runtime that starts successfully does. This behavior remains
+[release-gated](../reference/capabilities.md); do not rely on it for a
+customer Application yet.
+
+Check Activity and Coverage for the recovery reason, then verify output from
+the successor workload.
+
 The core distinction is simple: policy describes allowed intent; evidence
 describes what actually happened.
