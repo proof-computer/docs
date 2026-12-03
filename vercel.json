@@ -1,4 +1,14 @@
 {
+  "headers": [
+    {
+      "source": "/:file(llms|llms-full)\\.txt",
+      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+    },
+    {
+      "source": "/:page(liskov(?:/.*)?)\\.md",
+      "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
+    }
+  ],
   "redirects": [
     { "source": "/switchboard", "destination": "/baran", "permanent": true },
     { "source": "/switchboard/:path*", "destination": "/baran/:path*", "permanent": true },
