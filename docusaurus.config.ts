@@ -1,6 +1,7 @@
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import {themes as prismThemes} from 'prism-react-renderer';
+import {docsPluginPath} from './plugins/llms-txt/index.mjs';
 
 const config: Config = {
   title: 'PROOF Docs',
@@ -71,7 +72,7 @@ const config: Config = {
 
   plugins: [
     [
-      '@docusaurus/plugin-content-docs',
+      docsPluginPath,
       {
         id: 'liskov',
         path: 'docs/liskov',
@@ -80,6 +81,7 @@ const config: Config = {
         editUrl: 'https://github.com/proof-computer/docs/tree/main/',
       },
     ],
+    './plugins/llms-txt/index.mjs',
   ],
 
   themes: ['@docusaurus/theme-mermaid'],

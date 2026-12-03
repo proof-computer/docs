@@ -2,6 +2,7 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {dirname, extname, join, relative, resolve, sep} from 'node:path';
+import releaseGatedIds from './liskov-release-gated-pages.json' with {type: 'json'};
 
 const root = resolve(import.meta.dirname, '..');
 const docsRoot = join(root, 'docs', 'liskov');
@@ -120,14 +121,6 @@ const v5PagesPromoted = v5Mode === 'promotion_prepared' || v5Mode === 'public';
 const expectedIds = [
   ...baseExpectedIds,
   ...(v5PagesPromoted ? v5PromotedIds : []),
-];
-
-const releaseGatedIds = [
-  'get-started/marketplace',
-  'marketplace/index',
-  'marketplace/options',
-  'marketplace/uptime-prober',
-  'marketplace/verify',
 ];
 
 // The contractual suite remains Version 1.0, effective 1 September 2026
