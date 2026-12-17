@@ -1,26 +1,12 @@
 ---
-unlisted: true
 title: Application Manifest V6 reference
-description: The exact V6 delta over retained V5 — integrations, private HTTP ingress and health, SSH providers, country, manager, and inbound IPv6 filters and spread, processor type and Android placement criteria, and self-custody spend.
+description: The V6 additions available to customers over retained V5: integrations, private HTTP ingress and health, Tailscale SSH, country, manager and inbound IPv6 filters and spread, and processor type and Android placement criteria.
 ---
 
 # Application Manifest V6 reference
 
-:::danger[Not released]
-
-V6 is not released. No Application can publish a V6 manifest: no production
-handler generation lists the V6 schema pair, so a document declaring
-`schemaVersion: 6` is refused at publication.
-[Capabilities and limits](./capabilities.md) owns what is available, and
-[Retained Application Manifest V5](./manifest-v5.md) is the current version of
-the Application manifest.
-
-This page is written as though final so that the contract can be reviewed
-before the release. Read it as a design, not as a surface you can reach.
-
-:::
-
-V6 is V5 with these authored arms added and nothing removed:
+This page covers the V6 additions available to customers. It is not the exact
+or complete V6 delta.
 
 - `integrations.tailscale`, an organization's own Tailscale integration,
   declared once;
@@ -30,54 +16,50 @@ V6 is V5 with these authored arms added and nothing removed:
 - `deployment.placement.allow` and `exclude`, over the processor's on-chain
   manager id, country, inbound IPv6 reachability, processor type, and exact
   Android Processor builds to avoid;
-- `deployment.placement.spread`, by manager and country;
+- `deployment.placement.spread`, by manager and country; and
 - `deployment.placement.minimums.acurastProcessorBuild` and `androidMajor`,
-  Android floors beside V5's four capability floors; and
-- `deployment.spend.unit: acu_planck`, beside V5's Service Credits.
+  Android floors beside V5's four capability floors.
 
-Every other field, default, bound, and convention is V5's, unchanged. This
-page states only the delta; [Retained Application Manifest V5](./manifest-v5.md)
-documents the rest, and its *Conventions* section — unknown fields fail closed,
-closed tagged unions, exact duration and byte-size spellings, money as decimal
-strings — applies here in full.
+For those fields, the defaults, bounds, and conventions on this page are V5's,
+unchanged. [Retained Application Manifest V5](./manifest-v5.md) documents the
+rest, and its *Conventions* section — unknown fields fail closed, closed tagged
+unions, exact duration and byte-size spellings, money as decimal strings —
+applies here in full. [Capabilities and limits](./capabilities.md) owns what is
+available.
 
 ## Contract identity
 
-V6 is installed but authorized by no production handler generation, and nothing
-is released or immutable until a generation lists the schema pair. The release
-digests below stay unpinned until then. The merged clients, helper, provider
-and signer are a different list: each row is a source that exists now. The
-signer commit is in tag `v0.3.1`. The other commits are in no release tag.
-Every released artifact is pinned when V6 is released.
+Generation 98 authorizes Manifest V6. The release digests below are the
+released pins. The merged clients, helper and provider are the sources those
+pins were read from.
 
 | Artifact | Status |
 | --- | --- |
-| RC digest | Pinned when V6 is released |
-| Manifest schema digest | Pinned when V6 is released |
-| Effective-policy schema digest | Pinned when V6 is released |
-| Corpus pin | Pinned when V6 is released |
-| Production registration | Pinned when V6 is released |
+| RC digest | `sha256:a8615c3f91806b279606eeb203315e2b218b031833a8eb53bf13279de9dc7ce2` |
+| Manifest schema digest | `sha256:75ca07129c8451f470e02b714ead6ca16bca5b6f2885495b4bfc0bc39efb8ad1` |
+| Effective-policy schema digest | `sha256:351519c1f632853c2d8d4d71c3085a11f7fd667927e2d3ecad6fac9ca085b377` |
+| Corpus pin | `sha256:f1efa9e06fa91d711a8062d46b9dce9ee581d3c515dacdc6fc6f81afc50780ee` |
+| Production registration | Generation 98 registers Manifest V4, V5 and V6. Registry digest `sha256:0ab8aa8af0029ce9169a81b90b58a26642c6f13c35c85a6ebb394df7c92e6715`. |
 
 | Piece | Merged source | Released artifact |
 | --- | --- | --- |
-| CLI `@proof-computer/proof-cli-liskov` | `a5ea6a99d869746cc7b964a376b3c989aad41754`. `package.json` says `0.19.1`; tag `v0.19.1` does not contain this commit | Pinned when V6 is released |
-| Console `slipway-ui` | `b7a6633077ac18d170c4efcd588eaa88521b401b`. The package version is `0.0.0`, and the repository has no release tag | Pinned when V6 is released |
-| Cargo runtime helper `liskov-runtime-cargo` | `634ffcfab2b6d5dcc751dcbb3edec92cbf682ce5`. `Cargo.toml` says `0.12.2`; tag `v0.12.2` does not contain this commit. `src/discovery.rs` requests Tailscale discovery with `discoveryVersion` 1 | Pinned when V6 is released |
-| Tailscale provider client | Pinned by liskov-rs `4526233012b28c33a849e8f1cb1ddac220ccf179` at `crates/liskov-runtime-ssh/src/provider_clients.rs`: repository `proof-computer/tailscale`, tag `v1.98.10-liskov.1`, descriptor `tailscale-aarch64-1.98.10-liskov.1` | Pinned when V6 is released |
-| Self-custody signer `liskov-self-custody-signer` | `90193c0a33d726482ab91d84f18c66211048f9e7`. The crate version is `0.3.1`; tag `v0.3.1` contains this commit | Pinned when V6 is released |
+| CLI `@proof-computer/proof-cli-liskov` | `0ed73306dacbab4af095041ac9b22a4a4afe3a1e`. `package.json` says `0.20.0`; tag `v0.20.0` contains this commit | `v0.20.0` |
+| Console `slipway-ui` | `b7a6633077ac18d170c4efcd588eaa88521b401b`. The package version is `0.0.0`, and the repository has no release tag | unavailable |
+| Cargo runtime helper `liskov-runtime-cargo` | `e2d1e2d8ce1321b18a2cc27c12da0580cdbd8e9a`. `Cargo.toml` says `0.12.2`; tag `v0.12.2` contains this commit | Contact archive SHA-256 `ff1f803f12d231db3d0c4415a7487d071d9d003b687f9699a85d57d90f045587` |
+| Tailscale provider client | Pinned by liskov-rs `4526233012b28c33a849e8f1cb1ddac220ccf179` at `crates/liskov-runtime-ssh/src/provider_clients.rs`: repository `proof-computer/tailscale`, tag `v1.98.10-liskov.1`, descriptor `tailscale-aarch64-1.98.10-liskov.1` | Archive SHA-256 `05284d2b523f3cda7dde045cbc036cd146856a2590d08a764094dbb636aac284` |
 
 `proof liskov application manifest validate` evaluates a local file with the
 CLI's vendored policy bundle, which supports Manifest and Policy V6 for local
-validation. Local validation can report `firstPublicReady: true` before V6
-publication is available.
+validation. Local validation can report `firstPublicReady: true`. Publication
+is accepted because generation 98 authorizes the V6 source pair.
 
 The CLI and example bundles list Manifest V5 `source` and Manifest V6 `source`
-as their publication pairs. Liskov accepts V6 publication only once the V6
-release authorizes the schema pair in production.
+as their publication pairs. Generation 98 authorizes the V6 schema pair in
+production.
 
 | Repository | Bundle merge commit | liskov-rs commit | Source digest | Bundle manifest SHA-256 |
 | --- | --- | --- | --- | --- |
-| `proof-computer/proof-cli-liskov` | `a5ea6a99d869746cc7b964a376b3c989aad41754` | `bbb0dbe79178a0bf74f048c664c52b5e91697697` | `sha256:4f5cba9d543ac34938f52d388f0ccbb5b8e1d457536386c6f0459ffd4c65249b` | `sha256:d2e4460aa9af497e0e0f638e470fa623bb8d50efce976fab9f721b4b7b513590` |
+| `proof-computer/proof-cli-liskov` | `0ed73306dacbab4af095041ac9b22a4a4afe3a1e` | `bbb0dbe79178a0bf74f048c664c52b5e91697697` | `sha256:4f5cba9d543ac34938f52d388f0ccbb5b8e1d457536386c6f0459ffd4c65249b` | `sha256:d2e4460aa9af497e0e0f638e470fa623bb8d50efce976fab9f721b4b7b513590` |
 | `proof-computer/liskov-examples` | `74146b88ff0551ddd016065fb93b05d583e2ec1d` | `bbb0dbe79178a0bf74f048c664c52b5e91697697` | `sha256:4f5cba9d543ac34938f52d388f0ccbb5b8e1d457536386c6f0459ffd4c65249b` | `sha256:d2e4460aa9af497e0e0f638e470fa623bb8d50efce976fab9f721b4b7b513590` |
 
 ## Root document
@@ -350,24 +332,25 @@ address. A country rule is not a residency commitment; see the
 
 #### `processor_type`
 
-Acurast distinguishes two kinds of processor, **Core** and **Lite**. What a
-type may run follows the runtime: `native_image` needs the Cargo helper, which
-only a Core processor runs, while a `javascript` job can run on either. Naming
-a type is a constraint on where the job may run. It is not an uptime guarantee
-or a reliability tier: Core is not "always on".
+Acurast distinguishes two kinds of processor, **Core** and **Lite**.
+`native_image` needs the Cargo helper, which only a Core processor runs.
+JavaScript runs on Core. Naming a type is a constraint on where the job may
+run. It is not an uptime guarantee or a reliability tier: Core is not "always
+on". Either omits the rule and runs on Core.
 
 | Authored | `javascript` runs on | `native_image` runs on |
 | --- | --- | --- |
-| no `processor_type` rule | Core or Lite | Core |
+| no `processor_type` rule | Core | Core |
 | `allow` `[core]` | Core | Core |
-| `allow` `[lite]` | Lite | refused |
-| `allow` `[core, lite]` | Core or Lite | refused |
+| `allow` `[lite]` | refused (`v6_javascript_lite_unavailable`) | refused |
+| `allow` `[core, lite]` | Core | refused |
 | `exclude` `[lite]` | Core | Core |
-| `exclude` `[core]` | Lite | refused |
-| `exclude` `[core, lite]` | refused | refused |
+| `exclude` `[core]` | refused (`v6_javascript_lite_unavailable`) | refused |
+| `exclude` `[core, lite]` | refused (`v6_javascript_lite_unavailable`) | refused |
 
-The values are exactly `core` and `lite`. To accept either type, omit the rule;
-`either`, `Core`, and `ios` are refused at the value's own pointer.
+The values are exactly `core` and `lite`. Either omits the rule and runs on
+Core. `either`, `Core`, and `ios` are refused at the value's own pointer. A
+document that leaves no Core is refused with `v6_javascript_lite_unavailable`.
 
 ```yaml
 runtime:
@@ -377,20 +360,17 @@ deployment:
   placement:
     allow:
       - by: processor_type
-        values: [lite]
+        values: [core]
 ```
 
-A `native_image` document that allows Lite is refused where Lite is written.
+`values: [lite]` leaves no Core and is refused with
+`v6_javascript_lite_unavailable`. A `native_image` document that allows Lite
+is refused where Lite is written.
 `allow: [{by: processor_type, values: [core, lite]}]` is refused at
 `/deployment/placement/allow/0/values/1` with
-`processor_type lite cannot run native_image`. Rules that leave no type the
-runtime can run on — `exclude: [{by: processor_type, values: [core, lite]}]`,
-for example — are refused at that `exclude` rule, such as
-`/deployment/placement/exclude/0`.
-
-Lite placement for JavaScript belongs to this unreleased contract.
-[Capabilities and limits](./capabilities.md) owns which processors a JavaScript
-job can run on today.
+`processor_type lite cannot run native_image`. A document that leaves no Core
+— `exclude: [{by: processor_type, values: [core, lite]}]`, for example — is
+refused with `v6_javascript_lite_unavailable`.
 
 #### `acurast_processor_build`
 
@@ -456,8 +436,8 @@ this `allow` rule, the same way an unlocated processor never matches a country
 `allow` rule. A processor Liskov has not measured, and a processor with no
 IPv6 address, is never a candidate.
 
-When no candidate qualifies, launch refuses before any reserve, signer
-request, or registration. On the placement-refusals read, the observation's
+When no candidate qualifies, launch refuses before any reserve or
+registration. On the placement-refusals read, the observation's
 `launchReason` is `inbound_fleet_empty` and its `placementCode` is
 `placement_no_eligible_candidate`. The read does not say how many processors
 would qualify.
@@ -473,8 +453,7 @@ for one.
 `by: inbound_reachability` is refused at that row's `/by` pointer, the same
 way as any key other than `manager` or `country`.
 
-The names of the per-candidate refusal reasons are pinned when V6 is
-released.
+The names of the per-candidate refusal reasons are unavailable.
 
 #### All criteria together
 
@@ -558,10 +537,10 @@ implicit fallback.
 
 ### In the Console
 
-The Compute placement form is where country and spread are decided. The fields
-stay disabled until V6 is enabled. A disabled field says "Available when V6
-ships." **Jobs** is `deployment.jobs`, from 1 to 256, the same authored bound
-as V5. V5's first-public admission maximum of 2 is unchanged.
+The Compute placement form is where country and spread are decided. **Jobs**
+is `deployment.jobs`, from 1 to 256, the same authored bound as V5. V5's
+first-public admission maximum of 2 is unchanged. A released Console tag is
+unavailable.
 
 | Console label | What it writes |
 | --- | --- |
@@ -571,7 +550,7 @@ as V5. V5's first-public admission maximum of 2 is unchanged.
 | Country spread | The same three choices with `by: country`. |
 | Minimum managers | That row's `minimumDistinct`: at least 2 and at most the job count. Blank means every job. |
 | Minimum countries | The country row's `minimumDistinct`, with the same bound. |
-| Processor type | **Either** writes no `processor_type` rule. **Core** and **Lite** write `allow` values `core` and `lite`. A native image locks the choice to Core. `either` is not a manifest value. |
+| Processor type | **Either** writes no `processor_type` rule and runs on Core. **Core** writes `allow` value `core`. A value that leaves no Core is refused with `v6_javascript_lite_unavailable`. A native image locks the choice to Core. `either` is not a manifest value. |
 | Minimum Processor build | `deployment.placement.minimums.acurastProcessorBuild`. |
 | Excluded Processor builds | `exclude` with `by: acurast_processor_build`. |
 | Minimum Android version | `deployment.placement.minimums.androidMajor`. |
@@ -590,7 +569,7 @@ rule in the manifest, and read the fleet with
 
 Before the first job spends, required spread needs a feasible assignment for
 the whole Application. If that plan cannot be established, no member is
-reserved, sent to a signer, or registered. Launching a paid first member and
+reserved or registered. Launching a paid first member and
 then discovering that the remaining members cannot satisfy the initial rule
 is not partial success. Discovery and search are bounded: exhausting them is
 a refusal, not proof that the entire fleet is infeasible.
@@ -690,8 +669,9 @@ original plan.
 `acurastProcessorBuild`, `androidMajor`, and `acurast_processor_build` all speak
 about Android. An iOS processor has no Android build and no Android version, so
 it cannot satisfy any of them: once a document authors one, iOS processors are
-not eligible. Without them, an iOS processor, which counts as Lite, may take a
-`javascript` job that admits Lite when every other check passes.
+not eligible. An iOS processor counts as Lite. JavaScript runs on Core, so an
+iOS processor is not selected. A document that leaves no Core is refused with
+`v6_javascript_lite_unavailable`.
 
 ### How the criteria are enforced
 
@@ -733,14 +713,13 @@ attestation. The six criteria reasons are:
 A candidate whose proven type is not one the rule or the runtime admits is
 refused the same way, before spend. Country and spread reasons are the
 placement-refusals read above. Where these six processor-criteria reasons
-appear in the CLI and the Console is pinned when V6 is released.
+appear in the CLI and the Console is unavailable.
 
 ## `deployment.spend.unit`
 
 | `unit` | Who pays |
 | --- | --- |
 | `service_credit_micros` | Managed custody, as V5: Liskov's Service Credits pay |
-| `acu_planck` | Self-custody: the organization's own ACU pays the chain, through its own paired signer |
 
 `perJob` and `rate.amount` are V5's exact decimal strings and are denominated
 in the unit named. `rate` is still required when execution is recurring, and

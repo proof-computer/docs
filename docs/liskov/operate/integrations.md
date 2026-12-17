@@ -31,6 +31,7 @@ is our responsibility.
 | Liskov-Managed SSH | Liskov | Console Integrations → Liskov-Managed SSH; [Open a shell in a running job](./runtime-ssh.md) |
 | GitHub App | You install it | Console Integrations → GitHub App; [What the GitHub App covers](#what-the-github-app-covers) |
 | Telegram | You | [Notifications](../organizations/records-notifications.md) |
+| Tailscale | You | Preview on Pro and above. Console Integrations → Tailscale; [Reach your own service on your own fleet, privately](./private-ingress-v6.md). Access is revoked by disabling the integration, which cannot be undone. |
 
 Managed SSH is Preview on Developer and above. Liskov operates a single-machine
 relay it cannot read. Relay traffic counts against the plan's included log
@@ -42,7 +43,6 @@ everyone on it without ending the job.
 
 | Integration | Whose account | Notes |
 | --- | --- | --- |
-| Tailscale | You | Preview on Pro and above when a live policy version can name it. A V5 application cannot select `provider.kind = "tailscale"` today. Details are on Console Integrations → Tailscale. |
 | Acurast Tunnel SSH | Acurast | A shell over the Acurast tunnel. |
 | Acurast Tunnel | Acurast | Public hostname for a job; not selectable in the live policy version. |
 | Cloudflare Tunnel | You | Your zone and hostname; not selectable in the live policy version. |

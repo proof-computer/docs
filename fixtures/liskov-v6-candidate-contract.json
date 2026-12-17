@@ -1,20 +1,19 @@
 {
   "schema": "proof.liskov.docs-v6-candidate-contract.v1",
-  "verifiedAt": "2026-11-29",
-  "documentationMode": "candidate",
-  "availability": "not_released",
+  "verifiedAt": "2026-12-17",
+  "documentationMode": "released",
+  "availability": "released",
   "releaseToggle": null,
   "ownersReadAt": {
     "docs": "ada3da7b58096394c84c0a003b49d982b882c386",
-    "proof-cli-liskov": "a5ea6a99d869746cc7b964a376b3c989aad41754",
+    "proof-cli-liskov": "0ed73306dacbab4af095041ac9b22a4a4afe3a1e",
     "liskov-ui": "b7a6633077ac18d170c4efcd588eaa88521b401b",
     "liskov-rs": "4526233012b28c33a849e8f1cb1ddac220ccf179",
     "liskov-examples": "5e2666f865556abe7e85f3fe724adc4f7b6db2af",
-    "liskov-runtime-cargo": "634ffcfab2b6d5dcc751dcbb3edec92cbf682ce5",
-    "liskov-self-custody-signer": "90193c0a33d726482ab91d84f18c66211048f9e7"
+    "liskov-runtime-cargo": "e2d1e2d8ce1321b18a2cc27c12da0580cdbd8e9a"
   },
   "pages": {
-    "unlisted": [
+    "published": [
       "reference/manifest-v6",
       "operate/private-ingress-v6",
       "troubleshooting/private-ingress-v6"
@@ -27,14 +26,14 @@
     "cli": {
       "repository": "proof-computer/proof-cli-liskov",
       "package": "@proof-computer/proof-cli-liskov",
-      "sourceCommit": "a5ea6a99d869746cc7b964a376b3c989aad41754",
-      "sourceVersion": "0.19.1",
+      "sourceCommit": "0ed73306dacbab4af095041ac9b22a4a4afe3a1e",
+      "sourceVersion": "0.20.0",
       "sourceVersionPath": "package.json",
       "ownerPath": "package.json",
-      "releasedRefContainingCommit": null,
-      "nearestTag": "v0.19.1",
-      "nearestTagCommit": "e55247d18c59d0c5e2c040385b3e5c8a15352088",
-      "nearestTagContainsSource": false
+      "releasedRefContainingCommit": "v0.20.0",
+      "nearestTag": "v0.20.0",
+      "nearestTagCommit": "0ed73306dacbab4af095041ac9b22a4a4afe3a1e",
+      "nearestTagContainsSource": true
     },
     "console": {
       "repository": "proof-computer/liskov-ui",
@@ -50,14 +49,14 @@
     "runtimeHelper": {
       "repository": "proof-computer/liskov-runtime-cargo",
       "package": "liskov-runtime-cargo",
-      "sourceCommit": "634ffcfab2b6d5dcc751dcbb3edec92cbf682ce5",
+      "sourceCommit": "e2d1e2d8ce1321b18a2cc27c12da0580cdbd8e9a",
       "sourceVersion": "0.12.2",
       "sourceVersionPath": "Cargo.toml",
-      "ownerPath": "src/discovery.rs",
-      "releasedRefContainingCommit": null,
+      "ownerPath": "Cargo.toml",
+      "releasedRefContainingCommit": "v0.12.2",
       "nearestTag": "v0.12.2",
-      "nearestTagCommit": "fdf50ed0621f316f687c6b34222dca2de92808d9",
-      "nearestTagContainsSource": false
+      "nearestTagCommit": "e2d1e2d8ce1321b18a2cc27c12da0580cdbd8e9a",
+      "nearestTagContainsSource": true
     },
     "tailscaleProvider": {
       "repository": "proof-computer/liskov-rs",
@@ -66,7 +65,7 @@
       "sourceVersion": "1.98.10-liskov.1",
       "sourceVersionPath": "crates/liskov-runtime-ssh/src/provider_clients.rs",
       "ownerPath": "crates/liskov-runtime-ssh/src/provider_clients.rs",
-      "releasedRefContainingCommit": null,
+      "releasedRefContainingCommit": "v1.98.10-liskov.1",
       "artifact": {
         "repository": "proof-computer/tailscale",
         "tag": "v1.98.10-liskov.1",
@@ -74,32 +73,38 @@
         "archiveName": "tailscale_1.98.10-liskov.1_arm64.tgz",
         "upstreamTag": "v1.98.10",
         "upstreamCommit": "36550d57f4a4055246ef7412f4e650a012a465f1",
-        "archiveSha256": null
+        "archiveSha256": "05284d2b523f3cda7dde045cbc036cd146856a2590d08a764094dbb636aac284"
       }
-    },
-    "signer": {
-      "repository": "proof-computer/liskov-self-custody-signer",
-      "package": "liskov-self-custody-signer",
-      "sourceCommit": "90193c0a33d726482ab91d84f18c66211048f9e7",
-      "sourceVersion": "0.3.1",
-      "sourceVersionPath": "crates/liskov-self-custody-signer/Cargo.toml",
-      "ownerPath": "crates/liskov-self-custody-signer/Cargo.toml",
-      "releasedRefContainingCommit": null,
-      "nearestTag": "v0.3.1",
-      "nearestTagCommit": "216edc63b090564d7c227d1a6a8d71b823af3886",
-      "nearestTagContainsSource": true
     }
+  },
+  "discoveryHelper": {
+    "repository": "proof-computer/liskov-runtime-cargo",
+    "package": "liskov-runtime-cargo",
+    "sourceCommit": "634ffcfab2b6d5dcc751dcbb3edec92cbf682ce5",
+    "sourceVersion": "0.12.2",
+    "sourceVersionPath": "Cargo.toml",
+    "ownerPath": "src/discovery.rs",
+    "releasedRefContainingCommit": null,
+    "nearestTag": "v0.12.2",
+    "nearestTagCommit": "fdf50ed0621f316f687c6b34222dca2de92808d9",
+    "nearestTagContainsSource": false
   },
   "policyBundles": {
     "cli": {
       "repository": "proof-computer/proof-cli-liskov",
-      "sourceCommit": "a5ea6a99d869746cc7b964a376b3c989aad41754",
+      "sourceCommit": "0ed73306dacbab4af095041ac9b22a4a4afe3a1e",
       "ownerPath": "src/policy-client-bundle/source.json",
       "bundleOwnerCommit": "bbb0dbe79178a0bf74f048c664c52b5e91697697",
       "sourceDigest": "sha256:4f5cba9d543ac34938f52d388f0ccbb5b8e1d457536386c6f0459ffd4c65249b",
       "manifestDigest": "sha256:d2e4460aa9af497e0e0f638e470fa623bb8d50efce976fab9f721b4b7b513590",
       "manifestPath": "src/policy-client-bundle/policy-client-bundle.json",
-      "supportedManifestSchemaVersions": [4, 5, 6, 7, 8],
+      "supportedManifestSchemaVersions": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "publicationPairs": [
         {
           "schema": "proof.liskov.application-manifest",
@@ -121,7 +126,13 @@
       "sourceDigest": "sha256:4f5cba9d543ac34938f52d388f0ccbb5b8e1d457536386c6f0459ffd4c65249b",
       "manifestDigest": "sha256:d2e4460aa9af497e0e0f638e470fa623bb8d50efce976fab9f721b4b7b513590",
       "manifestPath": "policy-client-bundle/policy-client-bundle.json",
-      "supportedManifestSchemaVersions": [4, 5, 6, 7, 8],
+      "supportedManifestSchemaVersions": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "publicationPairs": [
         {
           "schema": "proof.liskov.application-manifest",
@@ -141,136 +152,476 @@
       "id": "liskov application placement-refusals",
       "hidden": false,
       "ownerPath": "src/commands/liskov/application/placement-refusals.ts",
-      "args": ["APPLICATION_ID"],
-      "requiredFlags": ["--from-ms", "--to-ms", "--limit"],
-      "optionalFlags": ["--cursor", "--json", "--config", "--liskov-url"]
+      "args": [
+        "APPLICATION_ID"
+      ],
+      "requiredFlags": [
+        "--from-ms",
+        "--to-ms",
+        "--limit"
+      ],
+      "optionalFlags": [
+        "--cursor",
+        "--json",
+        "--config",
+        "--liskov-url"
+      ]
     },
     {
       "id": "liskov application placement-plan",
       "hidden": false,
       "ownerPath": "src/commands/liskov/application/placement-plan.ts",
-      "args": ["APPLICATION_ID", "OCCURRENCE_AUTHORITY_DIGEST"],
-      "optionalFlags": ["--json", "--config", "--liskov-url"]
+      "args": [
+        "APPLICATION_ID",
+        "OCCURRENCE_AUTHORITY_DIGEST"
+      ],
+      "optionalFlags": [
+        "--json",
+        "--config",
+        "--liskov-url"
+      ]
     },
     {
       "id": "liskov placement manager-fleet",
       "hidden": false,
       "ownerPath": "src/commands/liskov/placement/manager-fleet.ts",
-      "args": ["MANAGER_ID"],
-      "optionalFlags": ["--json", "--config", "--slipway-url"]
-    },
-    {
-      "id": "liskov application signer",
-      "hidden": false,
-      "ownerPath": "src/commands/liskov/application/signer.ts",
-      "args": ["APPLICATION_ID"],
-      "optionalFlags": ["--json", "--config", "--slipway-url"]
-    },
-    {
-      "id": "liskov application signer pair",
-      "hidden": false,
-      "ownerPath": "src/commands/liskov/application/signer/pair.ts",
-      "args": ["APPLICATION_ID"],
-      "optionalFlags": ["--json", "--config", "--liskov-url"]
-    },
-    {
-      "id": "liskov application signer unpair",
-      "hidden": false,
-      "ownerPath": "src/commands/liskov/application/signer/unpair.ts",
-      "args": ["APPLICATION_ID"],
-      "requiredFlags": ["--yes"],
-      "optionalFlags": ["--json", "--config", "--liskov-url"]
+      "args": [
+        "MANAGER_ID"
+      ],
+      "optionalFlags": [
+        "--json",
+        "--config",
+        "--slipway-url"
+      ]
     },
     {
       "id": "liskov runtime-ssh attachment endpoints",
       "hidden": false,
       "ownerPath": "src/commands/liskov/runtime-ssh/attachment/endpoints.ts",
-      "args": ["APPLICATION_ID", "ATTACHMENT_ID"],
-      "optionalFlags": ["--json", "--config", "--slipway-url"]
+      "args": [
+        "APP_REF",
+        "ATTACHMENT_ID"
+      ],
+      "optionalFlags": [
+        "--json",
+        "--config",
+        "--slipway-url"
+      ]
     }
   ],
   "cliCommandVisibility": {
-    "sourceCommit": "a5ea6a99d869746cc7b964a376b3c989aad41754",
+    "sourceCommit": "0ed73306dacbab4af095041ac9b22a4a4afe3a1e",
     "hiddenByCommand": {
       "liskov application placement-refusals": false,
       "liskov application placement-plan": false,
       "liskov placement manager-fleet": false,
-      "liskov application signer": false,
-      "liskov application signer pair": false,
-      "liskov application signer unpair": false,
       "liskov runtime-ssh attachment endpoints": false
     }
   },
   "publicationRefusals": [
-    {"code": "v6_integration_directory_evidence_missing", "status": 503, "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs", "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"},
-    {"code": "v6_integration_authority_missing", "status": 422, "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs", "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"},
-    {"code": "v6_integration_authority_duplicate", "status": 422, "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs", "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"},
-    {"code": "v6_integration_authority_unconsumed", "status": 422, "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs", "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"},
-    {"code": "v6_integration_override_mangled", "status": 422, "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs", "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"},
-    {"code": "v6_integration_kind_mismatch", "status": 409, "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs", "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"},
-    {"code": "v6_integration_cross_organization", "status": 403, "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs", "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"},
-    {"code": "v6_integration_unknown", "status": 404, "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs", "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"},
-    {"code": "v6_integration_revoked", "status": 409, "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs", "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"},
-    {"code": "v6_integration_revocation_epoch_stale", "status": 409, "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs", "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"},
-    {"code": "v6_integration_configuration_revision_stale", "status": 409, "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs", "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"},
-    {"code": "v6_integration_scope_escaped", "status": 409, "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs", "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"},
-    {"code": "v6_integration_credential_pointer_missing", "status": 409, "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs", "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"}
+    {
+      "code": "v6_integration_directory_evidence_missing",
+      "status": 503,
+      "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs",
+      "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"
+    },
+    {
+      "code": "v6_integration_authority_missing",
+      "status": 422,
+      "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs",
+      "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"
+    },
+    {
+      "code": "v6_integration_authority_duplicate",
+      "status": 422,
+      "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs",
+      "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"
+    },
+    {
+      "code": "v6_integration_authority_unconsumed",
+      "status": 422,
+      "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs",
+      "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"
+    },
+    {
+      "code": "v6_integration_override_mangled",
+      "status": 422,
+      "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs",
+      "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"
+    },
+    {
+      "code": "v6_integration_kind_mismatch",
+      "status": 409,
+      "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs",
+      "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"
+    },
+    {
+      "code": "v6_integration_cross_organization",
+      "status": 403,
+      "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs",
+      "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"
+    },
+    {
+      "code": "v6_integration_unknown",
+      "status": 404,
+      "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs",
+      "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"
+    },
+    {
+      "code": "v6_integration_revoked",
+      "status": 409,
+      "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs",
+      "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"
+    },
+    {
+      "code": "v6_integration_revocation_epoch_stale",
+      "status": 409,
+      "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs",
+      "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"
+    },
+    {
+      "code": "v6_integration_configuration_revision_stale",
+      "status": 409,
+      "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs",
+      "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"
+    },
+    {
+      "code": "v6_integration_scope_escaped",
+      "status": 409,
+      "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs",
+      "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"
+    },
+    {
+      "code": "v6_integration_credential_pointer_missing",
+      "status": 409,
+      "ownerPath": "crates/liskov-api-runtime/src/registered_policy_publication.rs",
+      "ownerCommit": "ef3c1a4cac8a9ca282ad9ceb2f9e68e5903df838"
+    }
   ],
   "releaseOnlyFacts": [
-    {"id": "rc-digest", "page": "reference/manifest-v6"},
-    {"id": "manifest-schema-digest", "page": "reference/manifest-v6"},
-    {"id": "effective-policy-schema-digest", "page": "reference/manifest-v6"},
-    {"id": "corpus-pin", "page": "reference/manifest-v6"},
-    {"id": "production-registration", "page": "reference/manifest-v6"},
-    {"id": "processor-criteria-read-surface", "page": "reference/manifest-v6"},
-    {"id": "inbound-reachability-candidate-reasons", "page": "reference/manifest-v6"},
-    {"id": "ssh-login-user", "page": "operate/private-ingress-v6"},
-    {"id": "provider-customer-artifact", "page": "operate/private-ingress-v6"},
-    {"id": "signer-customer-artifact", "page": "operate/private-ingress-v6"},
-    {"id": "helper-customer-artifact", "page": "reference/service-discovery-v6"},
-    {"id": "integration-reenable", "page": "troubleshooting/private-ingress-v6"},
-    {"id": "job-restart-report", "page": "troubleshooting/private-ingress-v6"},
-    {"id": "device-key-cleanup", "page": "troubleshooting/private-ingress-v6"}
+    {
+      "id": "rc-digest",
+      "page": "reference/manifest-v6",
+      "text": "sha256:a8615c3f91806b279606eeb203315e2b218b031833a8eb53bf13279de9dc7ce2"
+    },
+    {
+      "id": "manifest-schema-digest",
+      "page": "reference/manifest-v6",
+      "text": "sha256:75ca07129c8451f470e02b714ead6ca16bca5b6f2885495b4bfc0bc39efb8ad1"
+    },
+    {
+      "id": "effective-policy-schema-digest",
+      "page": "reference/manifest-v6",
+      "text": "sha256:351519c1f632853c2d8d4d71c3085a11f7fd667927e2d3ecad6fac9ca085b377"
+    },
+    {
+      "id": "corpus-pin",
+      "page": "reference/manifest-v6",
+      "text": "sha256:f1efa9e06fa91d711a8062d46b9dce9ee581d3c515dacdc6fc6f81afc50780ee"
+    },
+    {
+      "id": "production-registration",
+      "page": "reference/manifest-v6",
+      "text": "Generation 98 registers Manifest V4, V5 and V6. Registry digest `sha256:0ab8aa8af0029ce9169a81b90b58a26642c6f13c35c85a6ebb394df7c92e6715`."
+    },
+    {
+      "id": "processor-criteria-read-surface",
+      "page": "reference/manifest-v6",
+      "text": "Where these six processor-criteria reasons appear in the CLI and the Console is unavailable."
+    },
+    {
+      "id": "inbound-reachability-candidate-reasons",
+      "page": "reference/manifest-v6",
+      "text": "The names of the per-candidate refusal reasons are unavailable."
+    },
+    {
+      "id": "ssh-login-user",
+      "page": "operate/private-ingress-v6",
+      "text": "The login user is `root`."
+    },
+    {
+      "id": "provider-customer-artifact",
+      "page": "operate/private-ingress-v6",
+      "text": "05284d2b523f3cda7dde045cbc036cd146856a2590d08a764094dbb636aac284"
+    },
+    {
+      "id": "helper-customer-artifact",
+      "page": "reference/service-discovery-v6"
+    },
+    {
+      "id": "integration-reenable",
+      "page": "troubleshooting/private-ingress-v6",
+      "text": "Re-enabling a disabled integration is unavailable."
+    },
+    {
+      "id": "job-restart-report",
+      "page": "troubleshooting/private-ingress-v6",
+      "text": "What Liskov reports for a V6 job's endpoints and tailnet access when the job restarts or is replaced is unavailable."
+    },
+    {
+      "id": "device-key-cleanup",
+      "page": "troubleshooting/private-ingress-v6",
+      "text": "What Liskov reports when it removes a retired job's tailnet devices and keys is unavailable."
+    }
   ],
+  "selfCustody": {
+    "page": "operate/self-custody-v6",
+    "factId": "signer-customer-artifact",
+    "ownersReadAt": "90193c0a33d726482ab91d84f18c66211048f9e7",
+    "identity": {
+      "repository": "proof-computer/liskov-self-custody-signer",
+      "package": "liskov-self-custody-signer",
+      "sourceCommit": "90193c0a33d726482ab91d84f18c66211048f9e7",
+      "sourceVersion": "0.3.1",
+      "sourceVersionPath": "crates/liskov-self-custody-signer/Cargo.toml",
+      "ownerPath": "crates/liskov-self-custody-signer/Cargo.toml",
+      "releasedRefContainingCommit": null,
+      "nearestTag": "v0.3.1",
+      "nearestTagCommit": "216edc63b090564d7c227d1a6a8d71b823af3886",
+      "nearestTagContainsSource": true
+    },
+    "commands": [
+      {
+        "id": "liskov application signer",
+        "hidden": false,
+        "ownerPath": "src/commands/liskov/application/signer.ts",
+        "args": [
+          "APP_REF"
+        ],
+        "optionalFlags": [
+          "--json",
+          "--config",
+          "--slipway-url"
+        ]
+      },
+      {
+        "id": "liskov application signer pair",
+        "hidden": false,
+        "ownerPath": "src/commands/liskov/application/signer/pair.ts",
+        "args": [
+          "APP_REF"
+        ],
+        "optionalFlags": [
+          "--json",
+          "--config",
+          "--liskov-url"
+        ]
+      },
+      {
+        "id": "liskov application signer unpair",
+        "hidden": false,
+        "ownerPath": "src/commands/liskov/application/signer/unpair.ts",
+        "args": [
+          "APP_REF"
+        ],
+        "requiredFlags": [
+          "--yes"
+        ],
+        "optionalFlags": [
+          "--json",
+          "--config",
+          "--liskov-url"
+        ]
+      }
+    ],
+    "visibility": {
+      "liskov application signer": false,
+      "liskov application signer pair": false,
+      "liskov application signer unpair": false
+    },
+    "promotionEdits": [
+      {
+        "repository": "docs",
+        "path": "docs/liskov/reference/cli.md",
+        "key": "signer commands",
+        "change": "Add signer read, pair and unpair --yes with the released V6 CLI version and entitlement."
+      }
+    ],
+    "demotionEdits": [
+      {
+        "repository": "docs",
+        "path": "docs/liskov/reference/cli.md",
+        "key": "signer commands",
+        "change": "Remove the V6 signer read, pair and unpair entries from the supported CLI reference."
+      },
+      {
+        "repository": "proof-cli-liskov",
+        "path": "src/commands/liskov/application/signer.ts",
+        "key": "static hidden",
+        "change": "Set hidden to true."
+      },
+      {
+        "repository": "proof-cli-liskov",
+        "path": "src/commands/liskov/application/signer/pair.ts",
+        "key": "static hidden",
+        "change": "Set hidden to true."
+      },
+      {
+        "repository": "proof-cli-liskov",
+        "path": "src/commands/liskov/application/signer/unpair.ts",
+        "key": "static hidden",
+        "change": "Set hidden to true."
+      }
+    ]
+  },
   "promotionEdits": [
-    {"repository": "docs", "path": "docs/liskov/reference/cli.md", "key": "signer commands", "change": "Add signer read, pair and unpair --yes with the released V6 CLI version and entitlement."},
-    {"repository": "docs", "path": "scripts/check-liskov-docs.mjs", "key": "unlistedIds", "change": "Remove reference/manifest-v6, operate/private-ingress-v6 and troubleshooting/private-ingress-v6."},
-    {"repository": "docs", "path": "scripts/check-liskov-docs.mjs", "key": "candidateDraftIds", "change": "Remove reference/service-discovery-v6."},
-    {"repository": "docs", "path": "sidebarsLiskov.ts", "key": "sidebar ids", "change": "Add reference/manifest-v6 beside reference/manifest-v5, reference/service-discovery-v6, operate/private-ingress-v6 beside operate/runtime-ssh-v5, and troubleshooting/private-ingress-v6."},
-    {"repository": "docs", "path": "docs/liskov/reference/manifest-v6.md", "key": "unlisted", "change": "Remove frontmatter unlisted: true."},
-    {"repository": "docs", "path": "docs/liskov/reference/manifest-v6.md", "key": "notice", "change": "Remove the Not released notice."},
-    {"repository": "docs", "path": "docs/liskov/reference/manifest-v6.md", "key": "contract identity", "change": "Replace each Pinned when V6 is released cell with the released digest or registration."},
-    {"repository": "docs", "path": "docs/liskov/operate/private-ingress-v6.md", "key": "unlisted", "change": "Remove frontmatter unlisted: true."},
-    {"repository": "docs", "path": "docs/liskov/operate/private-ingress-v6.md", "key": "notice", "change": "Remove the Not released notice."},
-    {"repository": "docs", "path": "docs/liskov/troubleshooting/private-ingress-v6.md", "key": "unlisted", "change": "Remove frontmatter unlisted: true."},
-    {"repository": "docs", "path": "docs/liskov/troubleshooting/private-ingress-v6.md", "key": "notice", "change": "Remove the Not released notice."},
-    {"repository": "docs", "path": "docs/liskov/reference/service-discovery-v6.md", "key": "draft", "change": "Remove frontmatter draft: true."},
-    {"repository": "docs", "path": "docs/liskov/reference/service-discovery-v6.md", "key": "notice", "change": "Remove the Not released notice."},
-    {"repository": "docs", "path": "docs/liskov/reference/capabilities.md", "key": "availability row", "change": "Add the V6 classification from the observed production result. This packet does not write that row."},
-    {"repository": "liskov-rs", "path": "crates/liskov-policy-client-contract/bundle/policy-client-bundle.json", "key": "publicationPairs", "change": "Admit the released V6 source pair. This packet does not edit the bundle."}
+    {
+      "repository": "docs",
+      "path": "scripts/check-liskov-docs.mjs",
+      "key": "unlistedIds",
+      "change": "Remove reference/manifest-v6, operate/private-ingress-v6 and troubleshooting/private-ingress-v6."
+    },
+    {
+      "repository": "docs",
+      "path": "sidebarsLiskov.ts",
+      "key": "sidebar ids",
+      "change": "Add reference/manifest-v6 beside reference/manifest-v5, operate/private-ingress-v6 beside operate/runtime-ssh-v5, and troubleshooting/private-ingress-v6."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/manifest-v6.md",
+      "key": "unlisted",
+      "change": "Remove frontmatter unlisted: true."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/manifest-v6.md",
+      "key": "notice",
+      "change": "Remove the Not released notice."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/manifest-v6.md",
+      "key": "contract identity",
+      "change": "Replace each Pinned when V6 is released cell with the released digest or registration."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/operate/private-ingress-v6.md",
+      "key": "unlisted",
+      "change": "Remove frontmatter unlisted: true."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/operate/private-ingress-v6.md",
+      "key": "notice",
+      "change": "Remove the Not released notice."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/troubleshooting/private-ingress-v6.md",
+      "key": "unlisted",
+      "change": "Remove frontmatter unlisted: true."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/troubleshooting/private-ingress-v6.md",
+      "key": "notice",
+      "change": "Remove the Not released notice."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/capabilities.md",
+      "key": "availability row",
+      "change": "Add the V6 classification from the observed production result."
+    },
+    {
+      "repository": "liskov-rs",
+      "path": "crates/liskov-policy-client-contract/bundle/policy-client-bundle.json",
+      "key": "publicationPairs",
+      "change": "Admit the released V6 source pair. This packet does not edit the bundle."
+    }
   ],
   "demotionEdits": [
-    {"repository": "docs", "path": "docs/liskov/reference/cli.md", "key": "signer commands", "change": "Remove the V6 signer read, pair and unpair entries from the supported CLI reference."},
-    {"repository": "docs", "path": "scripts/check-liskov-docs.mjs", "key": "unlistedIds", "change": "Put reference/manifest-v6, operate/private-ingress-v6 and troubleshooting/private-ingress-v6 back."},
-    {"repository": "docs", "path": "scripts/check-liskov-docs.mjs", "key": "candidateDraftIds", "change": "Put reference/service-discovery-v6 back."},
-    {"repository": "docs", "path": "sidebarsLiskov.ts", "key": "sidebar ids", "change": "Remove the four V6 page ids."},
-    {"repository": "docs", "path": "docs/liskov/reference/manifest-v6.md", "key": "unlisted", "change": "Restore frontmatter unlisted: true."},
-    {"repository": "docs", "path": "docs/liskov/reference/manifest-v6.md", "key": "notice", "change": "Restore the Not released notice."},
-    {"repository": "docs", "path": "docs/liskov/reference/manifest-v6.md", "key": "contract identity", "change": "Restore the unpinned release-digest cells."},
-    {"repository": "docs", "path": "docs/liskov/operate/private-ingress-v6.md", "key": "unlisted", "change": "Restore frontmatter unlisted: true."},
-    {"repository": "docs", "path": "docs/liskov/operate/private-ingress-v6.md", "key": "notice", "change": "Restore the Not released notice."},
-    {"repository": "docs", "path": "docs/liskov/troubleshooting/private-ingress-v6.md", "key": "unlisted", "change": "Restore frontmatter unlisted: true."},
-    {"repository": "docs", "path": "docs/liskov/troubleshooting/private-ingress-v6.md", "key": "notice", "change": "Restore the Not released notice."},
-    {"repository": "docs", "path": "docs/liskov/reference/service-discovery-v6.md", "key": "draft", "change": "Restore frontmatter draft: true."},
-    {"repository": "docs", "path": "docs/liskov/reference/service-discovery-v6.md", "key": "notice", "change": "Restore the Not released notice."},
-    {"repository": "docs", "path": "docs/liskov/reference/capabilities.md", "key": "availability row", "change": "Remove the V6 customer-availability row."},
-    {"repository": "proof-cli-liskov", "path": "src/commands/liskov/placement/manager-fleet.ts", "key": "static hidden", "change": "Set hidden to true."},
-    {"repository": "proof-cli-liskov", "path": "src/commands/liskov/application/signer.ts", "key": "static hidden", "change": "Set hidden to true."},
-    {"repository": "proof-cli-liskov", "path": "src/commands/liskov/application/signer/pair.ts", "key": "static hidden", "change": "Set hidden to true."},
-    {"repository": "proof-cli-liskov", "path": "src/commands/liskov/application/signer/unpair.ts", "key": "static hidden", "change": "Set hidden to true."},
-    {"repository": "proof-cli-liskov", "path": "src/commands/liskov/runtime-ssh/attachment/endpoints.ts", "key": "static hidden", "change": "Set hidden to true."},
-    {"repository": "proof-cli-liskov", "path": "src/commands/liskov/application/placement-refusals.ts", "key": "static hidden", "change": "Set hidden to true."},
-    {"repository": "proof-cli-liskov", "path": "src/commands/liskov/application/placement-plan.ts", "key": "static hidden", "change": "Set hidden to true."},
-    {"repository": "liskov-rs", "path": "crates/liskov-policy-client-contract/bundle/policy-client-bundle.json", "key": "publicationPairs", "change": "Leave publication at the V5 source pair."}
+    {
+      "repository": "docs",
+      "path": "scripts/check-liskov-docs.mjs",
+      "key": "unlistedIds",
+      "change": "Put reference/manifest-v6, operate/private-ingress-v6 and troubleshooting/private-ingress-v6 back."
+    },
+    {
+      "repository": "docs",
+      "path": "sidebarsLiskov.ts",
+      "key": "sidebar ids",
+      "change": "Remove the three V6 page ids."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/manifest-v6.md",
+      "key": "unlisted",
+      "change": "Restore frontmatter unlisted: true."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/manifest-v6.md",
+      "key": "notice",
+      "change": "Restore the Not released notice."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/manifest-v6.md",
+      "key": "contract identity",
+      "change": "Restore the unpinned release-digest cells."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/operate/private-ingress-v6.md",
+      "key": "unlisted",
+      "change": "Restore frontmatter unlisted: true."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/operate/private-ingress-v6.md",
+      "key": "notice",
+      "change": "Restore the Not released notice."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/troubleshooting/private-ingress-v6.md",
+      "key": "unlisted",
+      "change": "Restore frontmatter unlisted: true."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/troubleshooting/private-ingress-v6.md",
+      "key": "notice",
+      "change": "Restore the Not released notice."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/capabilities.md",
+      "key": "availability row",
+      "change": "Remove the V6 customer-availability row."
+    },
+    {
+      "repository": "proof-cli-liskov",
+      "path": "src/commands/liskov/placement/manager-fleet.ts",
+      "key": "static hidden",
+      "change": "Set hidden to true."
+    },
+    {
+      "repository": "proof-cli-liskov",
+      "path": "src/commands/liskov/runtime-ssh/attachment/endpoints.ts",
+      "key": "static hidden",
+      "change": "Set hidden to true."
+    },
+    {
+      "repository": "proof-cli-liskov",
+      "path": "src/commands/liskov/application/placement-refusals.ts",
+      "key": "static hidden",
+      "change": "Set hidden to true."
+    },
+    {
+      "repository": "proof-cli-liskov",
+      "path": "src/commands/liskov/application/placement-plan.ts",
+      "key": "static hidden",
+      "change": "Set hidden to true."
+    },
+    {
+      "repository": "liskov-rs",
+      "path": "crates/liskov-policy-client-contract/bundle/policy-client-bundle.json",
+      "key": "publicationPairs",
+      "change": "Leave publication at the V5 source pair."
+    }
   ]
 }

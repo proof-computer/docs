@@ -19,8 +19,8 @@ The only manifest the skill writes is `proof.liskov.application-manifest`
 at `schemaVersion` `5`. That is the retained V5 pair described in
 [Author a retained Application Manifest V5](./manifest-v5.md). Manifest V4
 is outside the skill. A document with `schemaVersion` `6` can be accepted by
-local validation and still be outside this skill: version 6 is not a released
-customer manifest. The skill will not turn a V4 or V6 file into a V5 draft
+local validation. Manifest V6 is a customer manifest that this skill does not
+write. The skill will not turn a V4 or V6 file into a V5 draft
 unless you ask for a new V5 draft and supply the requirements yourself.
 
 `firstPublicReady: true` from local validation is not approval to launch, not

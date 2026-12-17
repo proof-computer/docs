@@ -42,12 +42,12 @@ runtime startup are external waits with no fixed duration.
 
 ## 1. Install the CLI
 
-Use `@proof-computer/proof-cli-liskov` `0.19.1`. It contains the retained V5
+Use `@proof-computer/proof-cli-liskov` `0.20.0`. It contains the retained V5
 authoring, policy, and `application source-binding` verbs this path uses:
 
 ```bash
 npm install --global @proof-computer/proof-cli
-proof plugins install @proof-computer/proof-cli-liskov@0.19.1
+proof plugins install @proof-computer/proof-cli-liskov@0.20.0
 proof plugins
 proof liskov login
 proof liskov whoami

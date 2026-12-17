@@ -11,7 +11,7 @@ This guide covers RC
 `sha256:549272988045e9357c4945850706569ed8dc7f0c6f419b7cf5c57d54b294bb10`.
 [Capabilities and limits](../reference/capabilities.md) owns the supported
 surface. Existing [Application Manifest V4](./manifest-v4.md) Applications
-keep running until they are retired; new publication is V5.
+keep running until they are retired; new publication is V5 or V6.
 
 :::
 
@@ -23,8 +23,12 @@ and Liskov-managed Runtime SSH.
 
 V5 does not contain public ingress, provider integrations, cohort membership,
 lifecycle hooks, durable state beyond `off`, placement diversity rules,
-non-managed SSH providers, or self-custody spend. Those concepts require a
-future policy version; adding their old draft spellings makes V5 fail closed.
+non-managed SSH providers, or self-custody spend.
+[Application Manifest V6](../reference/manifest-v6.md) now provides Tailscale
+integration, private HTTP ingress and health probes, Tailscale SSH, and
+manager, country and processor placement filters and spread. Public ingress,
+cohort membership, lifecycle hooks, durable state, and tunnel SSH remain later.
+Adding an old draft spelling of a field V5 does not contain makes V5 fail closed.
 
 For the complete first-use route — CLI installation, copying the starter into
 your repository, publication, and verification — follow

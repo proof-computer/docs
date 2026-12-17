@@ -26,9 +26,9 @@ your Service Credits at the plan's log overage rate. Your usage and remaining
 allowance appear in Billing before any charge is made.
 
 Connecting over your own Tailscale network instead of the relay is a separate
-capability, available on Pro and above when a live policy version can name it.
-It is listed as Roadmap in [Integrations](./integrations.md) today — see
-[Bring your own Tailscale network](#bring-your-own-tailscale-network).
+capability, Preview on Pro and above. Follow
+[Reach your own service on your own fleet, privately](./private-ingress-v6.md).
+Access is revoked by disabling the integration, which cannot be undone.
 :::
 
 ## Before you start
@@ -311,9 +311,9 @@ instead of using the Liskov relay. Traffic then goes directly between your
 machine and the job over your network, and Liskov is not in the path, so
 none of it counts against your log volume.
 
-The stored V4 shape names an organization Tailscale integration as follows.
-It is historical syntax, not a new setup path: V4 import and publication are
-closed, and Tailscale remains Roadmap until a live policy version can name it.
+For a new Tailscale setup, follow
+[Reach your own service on your own fleet, privately](./private-ingress-v6.md).
+The V4 shape below is historical syntax: V4 import and publication are closed.
 
 ```json
 {
