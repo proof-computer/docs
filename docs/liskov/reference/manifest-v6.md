@@ -346,11 +346,12 @@ on". Either omits the rule and runs on Core.
 | `allow` `[core, lite]` | Core | refused |
 | `exclude` `[lite]` | Core | Core |
 | `exclude` `[core]` | refused (`v6_javascript_lite_unavailable`) | refused |
-| `exclude` `[core, lite]` | refused (`v6_javascript_lite_unavailable`) | refused |
+| `exclude` `[core, lite]` | refused at `/deployment/placement/exclude/0` | refused at `/deployment/placement/exclude/0` |
 
 The values are exactly `core` and `lite`. Either omits the rule and runs on
 Core. `either`, `Core`, and `ios` are refused at the value's own pointer. A
-document that leaves no Core is refused with `v6_javascript_lite_unavailable`.
+JavaScript document whose rules still admit Lite, and leave no Core, is
+refused with `v6_javascript_lite_unavailable`.
 
 ```yaml
 runtime:
@@ -363,14 +364,14 @@ deployment:
         values: [core]
 ```
 
-`values: [lite]` leaves no Core and is refused with
+`values: [lite]` on a JavaScript document leaves no Core and is refused with
 `v6_javascript_lite_unavailable`. A `native_image` document that allows Lite
 is refused where Lite is written.
 `allow: [{by: processor_type, values: [core, lite]}]` is refused at
 `/deployment/placement/allow/0/values/1` with
-`processor_type lite cannot run native_image`. A document that leaves no Core
-— `exclude: [{by: processor_type, values: [core, lite]}]`, for example — is
-refused with `v6_javascript_lite_unavailable`.
+`processor_type lite cannot run native_image`. Excluding both Core and Lite —
+`exclude: [{by: processor_type, values: [core, lite]}]` — is refused at
+`/deployment/placement/exclude/0` for both runtimes.
 
 #### `acurast_processor_build`
 
@@ -550,7 +551,7 @@ unavailable.
 | Country spread | The same three choices with `by: country`. |
 | Minimum managers | That row's `minimumDistinct`: at least 2 and at most the job count. Blank means every job. |
 | Minimum countries | The country row's `minimumDistinct`, with the same bound. |
-| Processor type | **Either** writes no `processor_type` rule and runs on Core. **Core** writes `allow` value `core`. A value that leaves no Core is refused with `v6_javascript_lite_unavailable`. A native image locks the choice to Core. `either` is not a manifest value. |
+| Processor type | **Either** writes no `processor_type` rule and runs on Core. **Core** writes `allow` value `core`. A JavaScript choice that still admits Lite and leaves no Core is refused with `v6_javascript_lite_unavailable`. A native image locks the choice to Core. `either` is not a manifest value. |
 | Minimum Processor build | `deployment.placement.minimums.acurastProcessorBuild`. |
 | Excluded Processor builds | `exclude` with `by: acurast_processor_build`. |
 | Minimum Android version | `deployment.placement.minimums.androidMajor`. |
@@ -670,8 +671,8 @@ original plan.
 about Android. An iOS processor has no Android build and no Android version, so
 it cannot satisfy any of them: once a document authors one, iOS processors are
 not eligible. An iOS processor counts as Lite. JavaScript runs on Core, so an
-iOS processor is not selected. A document that leaves no Core is refused with
-`v6_javascript_lite_unavailable`.
+iOS processor is not selected. A JavaScript document whose rules still admit
+Lite, and leave no Core, is refused with `v6_javascript_lite_unavailable`.
 
 ### How the criteria are enforced
 

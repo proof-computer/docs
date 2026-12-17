@@ -3190,6 +3190,16 @@ for (const path of [
   'docs/liskov/operate/private-ingress-v6.md',
   'docs/liskov/troubleshooting/private-ingress-v6.md',
   'docs/liskov/reference/capabilities.md',
+  'docs/liskov/operate/integrations.md',
+  'docs/liskov/operate/runtime-ssh.md',
+  'docs/liskov/build/policy-skill.md',
+  'docs/liskov/reference/manifest-v7.md',
+  'docs/liskov/reference/manifest-v5.md',
+  'docs/liskov/build/manifest-v5.md',
+  'docs/liskov/reference/glossary.md',
+  'docs/liskov/concepts/domain-model.md',
+  'docs/liskov/troubleshooting/build-publish.md',
+  'docs/liskov/get-started/choose-your-path.md',
 ]) {
   check(v6PromotionPaths.has(path), `V6 release: promotion checklist omits ${path}`);
 }
@@ -3199,6 +3209,10 @@ for (const path of [...v6PromotionPaths]) {
 check(!v6PromotionPaths.has('docs/liskov/reference/cli.md'), 'V6 release: signer promotion must stay in the self-custody block');
 const v6DemotionPaths = new Set((v6CandidateContract.demotionEdits ?? []).map((edit) => edit.path));
 for (const path of v6PromotionPaths) check(v6DemotionPaths.has(path), `V6 release: demotion checklist omits ${path}`);
+const v6DemotionKeys = new Set((v6CandidateContract.demotionEdits ?? []).map((edit) => `${edit.path}\0${edit.key}`));
+for (const edit of v6CandidateContract.promotionEdits ?? []) {
+  check(v6DemotionKeys.has(`${edit.path}\0${edit.key}`), `V6 release: demotion checklist omits ${edit.path} (${edit.key})`);
+}
 const v6CustodyPromotionPaths = new Set((v6SelfCustody.promotionEdits ?? []).map((edit) => edit.path));
 check(v6CustodyPromotionPaths.has('docs/liskov/reference/cli.md'), 'V6 release: self-custody promotion omits the CLI signer row');
 const v6CustodyDemotionPaths = new Set((v6SelfCustody.demotionEdits ?? []).map((edit) => edit.path));

@@ -523,7 +523,85 @@
       "repository": "docs",
       "path": "docs/liskov/reference/capabilities.md",
       "key": "availability row",
-      "change": "Add the V6 classification from the observed production result."
+      "change": "Add the V6 classification from the observed production result: country allow, and spread by manager and country. Do not claim a country exclude was observed."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/capabilities.md",
+      "key": "tailscale row",
+      "change": "On the Tailscale Runtime SSH row, drop the Roadmap sentence. Say access is revoked by disabling the integration, which cannot be undone. Keep Preview on Pro and above."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/capabilities.md",
+      "key": "simultaneous jobs",
+      "change": "Say V6 follows the organization's plan limit."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/capabilities.md",
+      "key": "v4 publication",
+      "change": "In both Manifest V4 rows and the closing paragraph, say new publication may use retained Manifest V5 or Manifest V6."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/operate/integrations.md",
+      "key": "tailscale row",
+      "change": "Move Tailscale into the live integrations table, link private-ingress-v6, and say access is revoked by disabling the integration, which cannot be undone."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/operate/runtime-ssh.md",
+      "key": "tailscale links",
+      "change": "Replace both Roadmap Tailscale paragraphs with links to private-ingress-v6, and say access is revoked by disabling the integration, which cannot be undone."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/build/policy-skill.md",
+      "key": "schema version 6",
+      "change": "Say Manifest V6 is a customer manifest that this skill does not write."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/manifest-v7.md",
+      "key": "v6 release",
+      "change": "Say Application Manifest V6 is released, and that retained Manifest V5 remains the previous version."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/manifest-v5.md",
+      "key": "publication",
+      "change": "Say new publication is V5 or V6, and say V6 now provides the concepts this page no longer lists as absent."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/build/manifest-v5.md",
+      "key": "publication",
+      "change": "Say new publication is V5 or V6, and say V6 now provides the concepts this page no longer lists as absent."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/glossary.md",
+      "key": "publication",
+      "change": "Say new publications use retained Manifest V5 or Manifest V6, in the manifest entry and the V4 entry."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/concepts/domain-model.md",
+      "key": "publication",
+      "change": "Say new publications use retained V5 or Manifest V6."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/troubleshooting/build-publish.md",
+      "key": "publication",
+      "change": "Say a new publication uses schema version 5 or 6."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/get-started/choose-your-path.md",
+      "key": "publication",
+      "change": "Say new publication is V5 or V6. Leave the GitHub path on V5."
     },
     {
       "repository": "liskov-rs",
@@ -592,6 +670,84 @@
       "path": "docs/liskov/reference/capabilities.md",
       "key": "availability row",
       "change": "Remove the V6 customer-availability row."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/capabilities.md",
+      "key": "tailscale row",
+      "change": "Restore the Tailscale Runtime SSH row: listed as Roadmap in Integrations until a live policy version can name it."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/capabilities.md",
+      "key": "simultaneous jobs",
+      "change": "Restore: higher schema ceilings are not availability."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/capabilities.md",
+      "key": "v4 publication",
+      "change": "Restore Author retained Manifest V5, bind retained Manifest V5 source, and Use retained Manifest V5 for new publications."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/operate/integrations.md",
+      "key": "tailscale row",
+      "change": "Move the Tailscale row back to the Roadmap table. Restore Preview on Pro and above when a live policy version can name it, and remove the link to private-ingress-v6."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/operate/runtime-ssh.md",
+      "key": "tailscale links",
+      "change": "Restore both Tailscale paragraphs to the Roadmap wording and remove the links to private-ingress-v6."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/build/policy-skill.md",
+      "key": "schema version 6",
+      "change": "Restore: version 6 is not a released customer manifest."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/manifest-v7.md",
+      "key": "v6 release",
+      "change": "Restore: Application Manifest V6 is not released either, and retained Manifest V5 is the current version."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/manifest-v5.md",
+      "key": "publication",
+      "change": "Restore new publication is V5, and restore the sentence that those concepts require a future policy version."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/build/manifest-v5.md",
+      "key": "publication",
+      "change": "Restore new publication is V5, and restore the sentence that those concepts require a future policy version."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/reference/glossary.md",
+      "key": "publication",
+      "change": "Restore new publications use retained Manifest V5, and new publication is V5."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/concepts/domain-model.md",
+      "key": "publication",
+      "change": "Restore new publications use retained V5."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/troubleshooting/build-publish.md",
+      "key": "publication",
+      "change": "Restore schema version 5 for new publications."
+    },
+    {
+      "repository": "docs",
+      "path": "docs/liskov/get-started/choose-your-path.md",
+      "key": "publication",
+      "change": "Restore new publication is V5. Leave the GitHub path on V5."
     },
     {
       "repository": "proof-cli-liskov",
