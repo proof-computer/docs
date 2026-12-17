@@ -1,6 +1,6 @@
 ---
 title: Application Manifest V6 reference
-description: The V6 additions available to customers over retained V5: integrations, private HTTP ingress and health, Tailscale SSH, country, manager and inbound IPv6 filters and spread, and processor type and Android placement criteria.
+description: "The V6 additions available to customers over retained V5: integrations, private HTTP ingress and health, Tailscale SSH, country, manager and inbound IPv6 filters and spread, and processor type and Android placement criteria."
 ---
 
 # Application Manifest V6 reference
