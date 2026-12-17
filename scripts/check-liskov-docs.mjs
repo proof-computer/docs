@@ -1030,6 +1030,7 @@ check(!/continue to Stripe|complete the Stripe checkout/i.test(serviceCreditsPag
 check(/VAT is\s+collected separately: it never becomes Service Credit/.test(serviceCreditsPage), 'Service Credit read page omits the VAT/credit boundary');
 check(recordsNotificationsPage.includes('subtotal before tax, VAT/tax, and total'), 'billing records page omits the typed invoice tax breakdown');
 check(capabilitiesPage.includes('mints only the pre-tax Service Credit face value'), 'capability matrix omits the release-gated Checkout tax boundary');
+check(capabilitiesPage.includes('card Checkout is switched on in production while Liskov completes billing acceptance') && !/checkout is disabled for customer use|Production paid billing is not enabled/.test(capabilitiesPage), 'capability matrix misstates the 2026-12-17 Checkout admission (on, in acceptance, still release-gated)');
 check(
   chargesPage.includes('Execution evidence determines whether Liskov may settle a managed final charge.'),
   'charge task does not say what authorizes managed settlement',
