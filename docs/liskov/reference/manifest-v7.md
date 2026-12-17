@@ -13,8 +13,8 @@ handler generation lists the V7 schema pair, so a document declaring
 `schemaVersion: 7` is refused at publication.
 [Capabilities and limits](./capabilities.md) owns what is available.
 V7 is written as a delta over
-[Application Manifest V6](./manifest-v6.md), which is not released either, and
-[Retained Application Manifest V5](./manifest-v5.md) is the current version of
+[Application Manifest V6](./manifest-v6.md), which is released, and
+[Retained Application Manifest V5](./manifest-v5.md) remains the previous version of
 the Application manifest.
 
 This page is written as though final so that the contract can be reviewed

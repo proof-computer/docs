@@ -1,23 +1,9 @@
 ---
-unlisted: true
-title: Private ingress, Tailscale SSH and self-custody funding
-description: What a degraded private endpoint, a disabled Tailscale integration and an ambiguous signing outcome look like under V6, where to read each one, and what to do next.
+title: Private ingress and Tailscale SSH
+description: What a degraded private endpoint and a disabled Tailscale integration look like under V6, where to read each one, and what to do next.
 ---
 
-# Private ingress, Tailscale SSH and self-custody funding
-
-:::danger[Not released]
-
-V6 is not released. No Application can publish a V6 manifest, so none of the
-symptoms on this page can occur yet.
-[Capabilities and limits](../reference/capabilities.md) owns what is
-available, and the [Application Manifest V6 reference](../reference/manifest-v6.md)
-is the contract.
-
-This page is written as though final so that it can be reviewed before the
-release.
-
-:::
+# Private ingress and Tailscale SSH
 
 Start from what you can observe. Each section names where to read it and the
 safe next step. The journey itself is
@@ -28,11 +14,9 @@ safe next step. The journey itself is
 | An endpoint is `degraded` | `proof liskov runtime-ssh attachment endpoints`, or **Integrations → Tailscale** |
 | An endpoint stays `published` | The same two places |
 | Jobs lost their tailnet access after the integration was turned off | `proof liskov runtime-ssh attachment list --include-terminal` |
-| A sign request has no legible outcome | `proof liskov application signer`, or the Application's **Spend** section |
-| Jobs are waiting on a replaced or lost signer key | `proof liskov application signer`, or **Spend** → **Waiting to close** |
 | V6 publication reports an integration refusal | [Publication is refused for an integration](#publication-is-refused-for-an-integration) |
-| A job restarted or was replaced | Pinned when V6 is released |
-| Devices or keys remain after retirement | Pinned when V6 is released |
+| A job restarted or was replaced | Unavailable. See [A job restarts or is replaced](#a-job-restarts-or-is-replaced). |
+| Devices or keys remain after retirement | Unavailable. See [Devices and keys after retirement](#devices-and-keys-after-retirement). |
 
 ## Read the endpoint states
 
@@ -40,7 +24,7 @@ Read one attachment's endpoints:
 
 ```bash
 proof liskov runtime-ssh attachment list
-proof liskov runtime-ssh attachment endpoints APPLICATION_ID ATTACHMENT_ID
+proof liskov runtime-ssh attachment endpoints APP_REF ATTACHMENT_ID
 ```
 
 The Console shows the same states on **Integrations → Tailscale**
@@ -99,59 +83,9 @@ proof liskov runtime-ssh integration validate INTEGRATION_ID
 ```
 
 Then name the new integration id in the manifest's `integrations.tailscale`,
-validate the manifest, and publish again. A path to re-enable a disabled
-integration is pinned when V6 is released.
-
-## A signing outcome is ambiguous
-
-With `deployment.spend.unit: acu_planck`, Liskov sends sign requests to your
-self-custody signer. An **ambiguous** request is one your signer was sent and
-whose outcome Liskov cannot read: it does not know whether the request was
-signed.
-
-Read it:
-
-```bash
-proof liskov application signer APPLICATION_ID
-```
-
-The **Counts** line shows `ambiguous` with the number of such requests, and
-**Standing** reads as sent requests with no legible outcome. The Application's
-**Spend** section in the Console (`/apps/<ref>/spend`) shows the same standing.
-
-When the server reports funding, the CLI's **Observed funding** shows
-admitted launches, open reserves, settled launches and the settled amount in
-ACU and planck, **Closed, amount unknown** with its count and reasons, and
-unresolved holds. The Console's **Observed spend** shows **Launches paid by
-your signer**, **Settled**, **Still reserved**, **Closed, cost not known** with
-reasons, and **Waiting to close**. If the server reports
-`no_customer_funded_execution`, the CLI says funding was not reported and
-the Console says **Nothing paid yet**. Add `--json` to read the server body.
-
-**Closed, amount unknown** means the obligation is closed and Liskov could
-not prove the amount. An ambiguous signing outcome stays held. A
-deregistration request that expires before a signer receives it can be asked
-again under the same request ID after Liskov confirms the registration still
-exists on chain.
-
-Check your signer's records, then collect a [support bundle](./support.md)
-with the Application, the operation ID from the readback, and your signer's
-address.
-
-## A signer key is lost or replaced
-
-Pair a new key using the [signer pairing procedure](../operate/private-ingress-v6.md#4-pair-your-self-custody-signer-acu-spend-only).
-Each existing job still needs its registering signer to sign its
-deregistration. If you have that key, reconnect the old signer using its
-existing configuration and binding. Read the Application's signer standing
-again to check whether it appears under **Replaced signers**.
-
-If the key is lost, those jobs are unreclaimable. Look under
-**Deregistration holds** and **Retired signers to reconnect** in the CLI
-readback, or **Waiting to close** in the Console's **Spend** section. When
-Liskov knows the registering address, it identifies the signer required.
-Contact [support](./support.md) with the Application, the held launches
-and the registering address if visible.
+validate the manifest, and publish again. Re-enabling a disabled integration
+is unavailable. Disabling the integration cannot be undone; create a new
+integration and publish again.
 
 ## Publication is refused for an integration
 
@@ -179,9 +113,9 @@ manifest and run the publication preflight again.
 ## A job restarts or is replaced
 
 What Liskov reports for a V6 job's endpoints and tailnet access when the job
-restarts or is replaced is pinned when V6 is released.
+restarts or is replaced is unavailable.
 
 ## Devices and keys after retirement
 
 What Liskov reports when it removes a retired job's tailnet devices and keys
-is pinned when V6 is released.
+is unavailable.

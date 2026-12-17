@@ -118,9 +118,16 @@ const v5PromotedIds = [
   'reference/manifest-v5',
 ];
 const v5PagesPromoted = v5Mode === 'promotion_prepared' || v5Mode === 'public';
+// BKLG-20260904-25fj published the three V6 customer pages.
+const v6PublishedIds = [
+  'operate/private-ingress-v6',
+  'reference/manifest-v6',
+  'troubleshooting/private-ingress-v6',
+];
 const expectedIds = [
   ...baseExpectedIds,
   ...(v5PagesPromoted ? v5PromotedIds : []),
+  ...v6PublishedIds,
 ];
 
 // The contractual suite remains Version 1.0, effective 1 September 2026
@@ -180,6 +187,8 @@ const baranFiles = walk(baranRoot).filter((file) => extname(file) === '.md').sor
 // availability owner. Same treatment as the private-alpha Baran pages: kept out
 // of the sidebar, out of the sitemap, and out of the inventory.
 const candidateDraftIds = new Set([
+  // BKLG-20260904-25fj keeps self-custody unannounced until Master Terms.
+  'operate/self-custody-v6',
   'reference/service-discovery-v6',
   'reference/service-discovery-native',
   'guides/native-peer-discovery',
@@ -189,12 +198,6 @@ const unlistedIds = new Set([
   ...(!v5PagesPromoted ? v5PromotedIds : []),
   'configure/clustering',
   'build/encrypted-javascript',
-  // The V6 manifest contract, drafted ahead of the release (BKLG-20260907-fgtk); BKLG-20260907-ie6x promotes it.
-  'reference/manifest-v6',
-  // The V6 private-ingress journey, prepared from the merged CLI and Console (BKLG-20260907-fgtk, BKLG-20260922-uohg); BKLG-20260907-ie6x promotes it.
-  'operate/private-ingress-v6',
-  // The V6 private-ingress troubleshooting page, prepared with the journey (BKLG-20260907-fgtk, BKLG-20260922-uohg); BKLG-20260907-ie6x promotes it.
-  'troubleshooting/private-ingress-v6',
   // The V7 public-HTTP manifest contract, prepared from the merged grammar (BKLG-20260926-2r3t, per BKLG-20260906-5w4m); promotion is a later release gate, not this page.
   'reference/manifest-v7',
   // The Billing Spend guide, prepared from the served spendHistory contract (BKLG-20260922-kmc0); BKLG-20260922-j7nu promotes it.
@@ -1524,7 +1527,7 @@ check(encryptedRecipe.includes(encryptedExample), 'encrypted code module differs
 
 const cliPage = readFileSync(join(docsRoot, 'reference', 'cli.md'), 'utf8');
 check(cliContract.package === '@proof-computer/proof-cli-liskov', 'CLI fixture: wrong package');
-check(cliContract.version === '0.19.1', 'CLI fixture: wrong released version');
+check(cliContract.version === '0.20.0', 'CLI fixture: wrong released version');
 check(cliContract.command === 'liskov:application:logs', 'CLI fixture: missing logs command');
 check(cliContract.flags?.limit?.minimum === 1 && cliContract.flags?.limit?.maximum === 500, 'CLI fixture: wrong log limit bounds');
 check(
@@ -1856,8 +1859,12 @@ check(
   'integrations: live rows must name Managed SSH, GitHub App, and Telegram',
 );
 check(
-  /listed as Roadmap in Integrations until a live policy version can name it/.test(capabilitiesPage),
-  'capabilities: Tailscale must be listed as Roadmap until a live policy can name it',
+  /\| Runtime SSH into your own running job, your own Tailscale network \| Preview on Pro and above\. Access is revoked by disabling the integration, which cannot be undone\./.test(capabilitiesPage),
+  'capabilities: Tailscale access is revoked by disabling the integration, which cannot be undone',
+);
+check(
+  !/listed as Roadmap in Integrations until a live policy version can name it/.test(capabilitiesPage),
+  'capabilities: Tailscale must not stay listed as Roadmap until a live policy can name it',
 );
 check(
   /\/settings\/integrations/.test(integrationsPage) && /\/settings\/runtime-ssh/.test(integrationsPage),
@@ -2999,54 +3006,99 @@ for (const token of ['once/interval recovery separately awaits implementation an
   check(normalizedChainTroubleshooting.includes(token), `chain recovery troubleshooting loses its safe customer path: ${token}`);
 }
 
-// BKLG-20261011-xech: candidate identities and the unreleased-page invariants.
-// The fixture holds the values. This check requires the fields, refuses a
-// release switch, and requires the prepared pages to cite the same commits.
+// BKLG-20260904-25fj: released V6 identities. The fixture holds the values.
+// Sentences that must appear live only in releaseOnlyFacts[].text.
 const v6CandidateContract = JSON.parse(readFileSync(v6CandidateContractPath, 'utf8'));
 const v6ManifestPage = readFileSync(join(docsRoot, 'reference', 'manifest-v6.md'), 'utf8');
 const v6IngressPage = readFileSync(join(docsRoot, 'operate', 'private-ingress-v6.md'), 'utf8');
 const v6IngressTroublePage = readFileSync(join(docsRoot, 'troubleshooting', 'private-ingress-v6.md'), 'utf8');
+const v6CustodyPage = readFileSync(join(docsRoot, 'operate', 'self-custody-v6.md'), 'utf8');
 const v6PreparedPages = {
   'reference/manifest-v6': v6ManifestPage,
   'operate/private-ingress-v6': v6IngressPage,
   'troubleshooting/private-ingress-v6': v6IngressTroublePage,
   'reference/service-discovery-v6': v6DiscoveryPage,
+  'operate/self-custody-v6': v6CustodyPage,
 };
-check(v6CandidateContract.schema === 'proof.liskov.docs-v6-candidate-contract.v1', 'V6 candidate: wrong schema');
-check(v6CandidateContract.documentationMode === 'candidate', 'V6 candidate: documentationMode must stay candidate');
-check(v6CandidateContract.availability === 'not_released', 'V6 candidate: availability must stay not_released');
-check(v6CandidateContract.releaseToggle === null, 'V6 candidate: releaseToggle must stay null');
-check(/^\d{4}-\d{2}-\d{2}$/u.test(v6CandidateContract.verifiedAt ?? ''), 'V6 candidate: verifiedAt missing');
-const v6IdentityNames = ['cli', 'console', 'runtimeHelper', 'tailscaleProvider', 'signer'];
+const v6PublishedPages = {
+  'reference/manifest-v6': v6ManifestPage,
+  'operate/private-ingress-v6': v6IngressPage,
+  'troubleshooting/private-ingress-v6': v6IngressTroublePage,
+};
+check(v6CandidateContract.schema === 'proof.liskov.docs-v6-candidate-contract.v1', 'V6 release: wrong schema');
+check(v6CandidateContract.documentationMode === 'released', 'V6 release: documentationMode must be released');
+check(v6CandidateContract.availability === 'released', 'V6 release: availability must be released');
+check(v6CandidateContract.releaseToggle === null, 'V6 release: releaseToggle must stay null');
+check(/^\d{4}-\d{2}-\d{2}$/u.test(v6CandidateContract.verifiedAt ?? ''), 'V6 release: verifiedAt missing');
+const v6IdentityNames = ['cli', 'console', 'runtimeHelper', 'tailscaleProvider'];
 check(
   JSON.stringify(Object.keys(v6CandidateContract.identities ?? {}).sort()) === JSON.stringify([...v6IdentityNames].sort()),
-  'V6 candidate: identity set drifted',
+  'V6 release: identity set drifted',
 );
+const v6ReleasedRefs = {
+  cli: 'v0.20.0',
+  console: null,
+  runtimeHelper: 'v0.12.2',
+  tailscaleProvider: 'v1.98.10-liskov.1',
+};
 for (const name of v6IdentityNames) {
   const identity = v6CandidateContract.identities?.[name];
-  check(identity !== undefined, `V6 candidate: ${name} identity missing`);
+  check(identity !== undefined, `V6 release: ${name} identity missing`);
   if (identity === undefined) continue;
   for (const key of ['repository', 'sourceCommit', 'ownerPath', 'sourceVersion']) {
-    check(typeof identity[key] === 'string' && identity[key].length > 0, `V6 candidate: ${name}.${key} missing`);
+    check(typeof identity[key] === 'string' && identity[key].length > 0, `V6 release: ${name}.${key} missing`);
   }
-  check(Object.hasOwn(identity, 'releasedRefContainingCommit'), `V6 candidate: ${name}.releasedRefContainingCommit missing`);
-  check(identity.releasedRefContainingCommit === null, `V6 candidate: ${name} release identity must stay null until ie6x`);
-  check(/^[0-9a-f]{40}$/u.test(identity.sourceCommit ?? ''), `V6 candidate: ${name}.sourceCommit is not a full git commit`);
-  check(v6ManifestPage.includes(identity.sourceCommit), `V6 candidate: manifest-v6 omits the ${name} source commit`);
+  check(identity.releasedRefContainingCommit === v6ReleasedRefs[name], `V6 release: ${name} released ref drifted`);
+  check(/^[0-9a-f]{40}$/u.test(identity.sourceCommit ?? ''), `V6 release: ${name}.sourceCommit is not a full git commit`);
+  check(v6ManifestPage.includes(identity.sourceCommit), `V6 release: manifest-v6 omits the ${name} source commit`);
 }
-const providerArtifact = v6CandidateContract.identities?.tailscaleProvider?.artifact;
-check(providerArtifact?.repository === 'proof-computer/tailscale', 'V6 candidate: provider repository missing');
-check(typeof providerArtifact?.tag === 'string' && providerArtifact.tag.startsWith('v'), 'V6 candidate: provider tag missing');
-check(typeof providerArtifact?.descriptorId === 'string' && providerArtifact.descriptorId.length > 0, 'V6 candidate: provider descriptor missing');
-check(Object.hasOwn(providerArtifact ?? {}, 'archiveSha256') && providerArtifact.archiveSha256 === null, 'V6 candidate: provider archive digest must stay null until ie6x pins it');
-check(v6IngressPage.includes(providerArtifact?.descriptorId ?? 'missing-descriptor'), 'V6 candidate: private-ingress omits the provider descriptor');
 check(
-  v6DiscoveryPage.includes(v6CandidateContract.identities?.runtimeHelper?.sourceCommit ?? 'missing-helper'),
-  'V6 candidate: service-discovery omits the helper source commit',
+  v6CandidateContract.identities?.runtimeHelper?.nearestTagCommit === v6CandidateContract.identities?.runtimeHelper?.sourceCommit
+    && v6CandidateContract.identities?.runtimeHelper?.nearestTagContainsSource === true,
+  'V6 release: the released helper tag must contain the peeled commit',
+);
+const providerArtifact = v6CandidateContract.identities?.tailscaleProvider?.artifact;
+check(providerArtifact?.repository === 'proof-computer/tailscale', 'V6 release: provider repository missing');
+check(typeof providerArtifact?.tag === 'string' && providerArtifact.tag.startsWith('v'), 'V6 release: provider tag missing');
+check(typeof providerArtifact?.descriptorId === 'string' && providerArtifact.descriptorId.length > 0, 'V6 release: provider descriptor missing');
+check(/^[0-9a-f]{64}$/u.test(providerArtifact?.archiveSha256 ?? ''), 'V6 release: provider archive digest must be the full SHA-256');
+check(v6IngressPage.includes(providerArtifact?.descriptorId ?? 'missing-descriptor'), 'V6 release: private-ingress omits the provider descriptor');
+check(v6IngressPage.includes(providerArtifact?.archiveSha256 ?? 'missing-archive'), 'V6 release: private-ingress omits the provider archive digest');
+const v6DiscoveryHelper = v6CandidateContract.discoveryHelper;
+check(
+  v6DiscoveryHelper?.releasedRefContainingCommit === null
+    && v6DiscoveryHelper?.nearestTagContainsSource === false
+    && v6DiscoveryHelper?.nearestTagCommit === 'fdf50ed0621f316f687c6b34222dca2de92808d9'
+    && /^[0-9a-f]{40}$/u.test(v6DiscoveryHelper?.sourceCommit ?? ''),
+  'V6 release: discovery helper identity drifted',
 );
 check(
-  v6IngressPage.includes(v6CandidateContract.identities?.signer?.sourceCommit ?? 'missing-signer'),
-  'V6 candidate: private-ingress omits the signer source commit',
+  v6DiscoveryPage.includes(v6DiscoveryHelper?.sourceCommit ?? 'missing-helper'),
+  'V6 release: service-discovery omits the discovery helper source commit',
+);
+check(
+  !v6ManifestPage.includes(v6DiscoveryHelper?.sourceCommit ?? 'missing-helper'),
+  'V6 release: reference/manifest-v6 names the unreleased discovery helper 634ffcfa',
+);
+check(
+  v6ManifestPage.includes(v6CandidateContract.identities?.runtimeHelper?.sourceCommit ?? 'missing-released-helper')
+    && v6ManifestPage.includes('`0.12.2`'),
+  'V6 release: manifest-v6 omits the released helper v0.12.2',
+);
+const v6SelfCustody = v6CandidateContract.selfCustody ?? {};
+check(v6SelfCustody.page === 'operate/self-custody-v6', 'V6 release: self-custody page drifted');
+check(v6SelfCustody.factId === 'signer-customer-artifact', 'V6 release: signer fact drifted');
+check(v6SelfCustody.identity?.releasedRefContainingCommit === null, 'V6 release: signer release identity must stay null');
+check(
+  /^[0-9a-f]{40}$/u.test(v6SelfCustody.identity?.sourceCommit ?? '')
+    && v6CustodyPage.includes(v6SelfCustody.identity.sourceCommit)
+    && !v6IngressPage.includes(v6SelfCustody.identity.sourceCommit)
+    && !v6ManifestPage.includes(v6SelfCustody.identity.sourceCommit),
+  'V6 release: signer source commit must stay on the draft page',
+);
+check(
+  v6SelfCustody.ownersReadAt === v6SelfCustody.identity?.sourceCommit,
+  'V6 release: signer ownersReadAt drifted',
 );
 // BKLG-20261126-lr1d: xyny and jese vendored the same liskov-rs bundle.
 const v6OwnerBundle = {
@@ -3057,7 +3109,7 @@ const v6OwnerBundle = {
 const v6BundleSources = {
   cli: {
     repository: 'proof-computer/proof-cli-liskov',
-    sourceCommit: 'a5ea6a99d869746cc7b964a376b3c989aad41754',
+    sourceCommit: '0ed73306dacbab4af095041ac9b22a4a4afe3a1e',
     ...v6OwnerBundle,
   },
   examples: {
@@ -3068,7 +3120,7 @@ const v6BundleSources = {
 };
 check(
   JSON.stringify(Object.keys(v6CandidateContract.policyBundles ?? {}).sort()) === JSON.stringify(Object.keys(v6BundleSources).sort()),
-  'V6 candidate: policy bundle set drifted',
+  'V6 release: policy bundle set drifted',
 );
 const v6PublicationPairs = [5, 6].map(schemaVersion => ({
   schema: 'proof.liskov.application-manifest',
@@ -3078,49 +3130,56 @@ const v6PublicationPairs = [5, 6].map(schemaVersion => ({
 const v6ManifestLines = v6ManifestPage.split('\n');
 for (const [bundleName, source] of Object.entries(v6BundleSources)) {
   const bundle = v6CandidateContract.policyBundles?.[bundleName];
-  check(bundle != null, `V6 candidate: ${bundleName} policy bundle missing`);
+  check(bundle != null, `V6 release: ${bundleName} policy bundle missing`);
   if (bundle == null) continue;
   for (const [field, expected] of Object.entries(source)) {
-    check(bundle[field] === expected, `V6 candidate: ${bundleName} bundle ${field} differs from the pinned source`);
+    check(bundle[field] === expected, `V6 release: ${bundleName} bundle ${field} differs from the pinned source`);
   }
-  check(Array.isArray(bundle.supportedManifestSchemaVersions) && bundle.supportedManifestSchemaVersions.includes(6), `V6 candidate: ${bundleName} must support manifest schema 6`);
+  check(Array.isArray(bundle.supportedManifestSchemaVersions) && bundle.supportedManifestSchemaVersions.includes(6), `V6 release: ${bundleName} must support manifest schema 6`);
   check(
     JSON.stringify(bundle.publicationPairs) === JSON.stringify(v6PublicationPairs),
-    `V6 candidate: ${bundleName} publication pairs must be exactly V5 source and V6 source`,
+    `V6 release: ${bundleName} publication pairs must be exactly V5 source and V6 source`,
   );
   const bundleRow = `| ${Object.values(source).map(value => `\`${value}\``).join(' | ')} |`;
   const documentedRows = v6ManifestLines.filter(line => line.startsWith(`| \`${source.repository}\` |`));
   check(documentedRows.length === 1 && documentedRows[0] === bundleRow,
-    `V6 candidate: manifest-v6 must have one ${bundleName} bundle row matching the pinned source`);
+    `V6 release: manifest-v6 must have one ${bundleName} bundle row matching the pinned source`);
 }
 const [, v6HealthSection = ''] = v6ManifestPage.split(/^### `health`$/mu);
 const v6Health = v6HealthSection.split(/^## /mu, 1)[0];
 check(v6ManifestLines.some(line => line.startsWith('| `health` | yes, on `native_image` |')),
-  'V6 candidate: manifest-v6 must require service health on native_image');
+  'V6 release: manifest-v6 must require service health on native_image');
 for (const pointer of ['/ingress/<service>/health', '/ingress/<service>/health/<slot>']) {
-  check(v6Health.includes(`\`${pointer}\``), `V6 candidate: manifest-v6 health section must document ${pointer}`);
+  check(v6Health.includes(`\`${pointer}\``), `V6 release: manifest-v6 health section must document ${pointer}`);
 }
-check(!v6Health.includes('| `{exec:'), 'V6 candidate: manifest-v6 must omit exec from the supported probe table');
+check(!v6Health.includes('| `{exec:'), 'V6 release: manifest-v6 must omit exec from the supported probe table');
 check(
-  JSON.stringify(v6CandidateContract.pages?.unlisted) === JSON.stringify(['reference/manifest-v6', 'operate/private-ingress-v6', 'troubleshooting/private-ingress-v6']),
-  'V6 candidate: unlisted page list drifted',
+  JSON.stringify([...(v6CandidateContract.pages?.published ?? [])].sort()) === JSON.stringify([...v6PublishedIds].sort()),
+  'V6 release: published page list drifted',
 );
 check(
   JSON.stringify(v6CandidateContract.pages?.draft) === JSON.stringify(['reference/service-discovery-v6']),
-  'V6 candidate: draft page list drifted',
+  'V6 release: draft page list drifted',
 );
-for (const id of v6CandidateContract.pages?.unlisted ?? []) {
-  check(unlistedIds.has(id), `V6 candidate: ${id} left the unlisted set`);
+check(!Object.hasOwn(v6CandidateContract.pages ?? {}, 'unlisted'), 'V6 release: published contract must not keep an unlisted page list');
+for (const id of v6CandidateContract.pages?.published ?? []) {
+  check(expectedIds.includes(id) && !unlistedIds.has(id), `V6 release: ${id} is not a published page`);
 }
 for (const id of v6CandidateContract.pages?.draft ?? []) {
-  check(candidateDraftIds.has(id), `V6 candidate: ${id} left the draft set`);
+  check(candidateDraftIds.has(id), `V6 release: ${id} left the draft set`);
 }
+check(candidateDraftIds.has(v6SelfCustody.page), 'V6 release: self-custody page left the draft set');
 const v6EditKeys = ['repository', 'path', 'key', 'change'];
-for (const [listName, edits] of [['promotionEdits', v6CandidateContract.promotionEdits], ['demotionEdits', v6CandidateContract.demotionEdits]]) {
-  check(Array.isArray(edits) && edits.length > 0, `V6 candidate: ${listName} missing`);
+for (const [listName, edits] of [
+  ['promotionEdits', v6CandidateContract.promotionEdits],
+  ['demotionEdits', v6CandidateContract.demotionEdits],
+  ['selfCustody.promotionEdits', v6SelfCustody.promotionEdits],
+  ['selfCustody.demotionEdits', v6SelfCustody.demotionEdits],
+]) {
+  check(Array.isArray(edits) && edits.length > 0, `V6 release: ${listName} missing`);
   for (const edit of edits ?? []) {
     for (const key of v6EditKeys) {
-      check(typeof edit[key] === 'string' && edit[key].length > 0, `V6 candidate: ${listName} entry lacks ${key}`);
+      check(typeof edit[key] === 'string' && edit[key].length > 0, `V6 release: ${listName} entry lacks ${key}`);
     }
   }
 }
@@ -3131,91 +3190,173 @@ for (const path of [
   'docs/liskov/reference/manifest-v6.md',
   'docs/liskov/operate/private-ingress-v6.md',
   'docs/liskov/troubleshooting/private-ingress-v6.md',
-  'docs/liskov/reference/service-discovery-v6.md',
   'docs/liskov/reference/capabilities.md',
-  'docs/liskov/reference/cli.md',
+  'docs/liskov/operate/integrations.md',
+  'docs/liskov/operate/runtime-ssh.md',
+  'docs/liskov/build/policy-skill.md',
+  'docs/liskov/reference/manifest-v7.md',
+  'docs/liskov/reference/manifest-v5.md',
+  'docs/liskov/build/manifest-v5.md',
+  'docs/liskov/reference/glossary.md',
+  'docs/liskov/concepts/domain-model.md',
+  'docs/liskov/troubleshooting/build-publish.md',
+  'docs/liskov/get-started/choose-your-path.md',
 ]) {
-  check(v6PromotionPaths.has(path), `V6 candidate: promotion checklist omits ${path}`);
+  check(v6PromotionPaths.has(path), `V6 release: promotion checklist omits ${path}`);
 }
+for (const path of [...v6PromotionPaths]) {
+  check(!path.includes('service-discovery-v6'), `V6 release: promotion checklist still names ${path}`);
+}
+check(!v6PromotionPaths.has('docs/liskov/reference/cli.md'), 'V6 release: signer promotion must stay in the self-custody block');
 const v6DemotionPaths = new Set((v6CandidateContract.demotionEdits ?? []).map((edit) => edit.path));
-for (const path of v6PromotionPaths) check(v6DemotionPaths.has(path), `V6 candidate: demotion checklist omits ${path}`);
+for (const path of v6PromotionPaths) check(v6DemotionPaths.has(path), `V6 release: demotion checklist omits ${path}`);
+const v6DemotionKeys = new Set((v6CandidateContract.demotionEdits ?? []).map((edit) => `${edit.path}\0${edit.key}`));
+for (const edit of v6CandidateContract.promotionEdits ?? []) {
+  check(v6DemotionKeys.has(`${edit.path}\0${edit.key}`), `V6 release: demotion checklist omits ${edit.path} (${edit.key})`);
+}
+const v6CustodyPromotionPaths = new Set((v6SelfCustody.promotionEdits ?? []).map((edit) => edit.path));
+check(v6CustodyPromotionPaths.has('docs/liskov/reference/cli.md'), 'V6 release: self-custody promotion omits the CLI signer row');
+const v6CustodyDemotionPaths = new Set((v6SelfCustody.demotionEdits ?? []).map((edit) => edit.path));
+for (const path of v6CustodyPromotionPaths) {
+  check(v6CustodyDemotionPaths.has(path), `V6 release: self-custody demotion omits ${path}`);
+}
+const v6FactIds = [
+  'corpus-pin',
+  'device-key-cleanup',
+  'effective-policy-schema-digest',
+  'helper-customer-artifact',
+  'inbound-reachability-candidate-reasons',
+  'integration-reenable',
+  'job-restart-report',
+  'manifest-schema-digest',
+  'processor-criteria-read-surface',
+  'production-registration',
+  'provider-customer-artifact',
+  'rc-digest',
+  'signer-customer-artifact',
+  'ssh-login-user',
+];
+const v6ActualFactIds = [
+  ...(v6CandidateContract.releaseOnlyFacts ?? []).map((fact) => fact.id),
+  v6SelfCustody.factId,
+].sort();
+check(JSON.stringify(v6ActualFactIds) === JSON.stringify(v6FactIds), 'V6 release: fact ids drifted');
 for (const fact of v6CandidateContract.releaseOnlyFacts ?? []) {
   const page = v6PreparedPages[fact.page];
-  check(typeof fact.id === 'string' && page !== undefined, `V6 candidate: release-only fact ${String(fact.id)} has no prepared page`);
-  check(page?.includes('pinned when V6 is released') || page?.includes('Pinned when V6 is released'), `V6 candidate: ${fact.page} lost its release deferral`);
+  check(typeof fact.id === 'string' && page !== undefined, `V6 release: fact ${String(fact.id)} has no prepared page`);
+  if (candidateDraftIds.has(fact.page)) {
+    check(/pinned when V6 is released/iu.test(page ?? ''), `V6 release: draft fact ${fact.id} lost its release deferral`);
+  } else {
+    check(typeof fact.text === 'string' && fact.text.length > 0 && page?.replace(/\s+/gu, ' ').includes(fact.text), `V6 release: ${fact.page} omits fact ${fact.id}`);
+  }
 }
-check((v6CandidateContract.releaseOnlyFacts ?? []).length >= 10, 'V6 candidate: release-only fact list is incomplete');
-// BKLG-20261123-hyry: the prepared journey reflects the pinned clients and API.
-for (const [id, page] of [
-  ['operate/private-ingress-v6', v6IngressPage],
-  ['troubleshooting/private-ingress-v6', v6IngressTroublePage],
-]) {
-  const normalized = page.replace(/[*`]/gu, '').replace(/\s+/gu, ' ').toLowerCase();
+for (const [id, page] of Object.entries(v6PublishedPages)) {
+  check(!/pinned when V6 is released/iu.test(page), `V6 release: ${id} still says pinned when V6 is released`);
+  check(!page.includes(':::danger[Not released]'), id === 'reference/manifest-v6'
+    ? 'V6 release: reference/manifest-v6 regained the Not released notice'
+    : `V6 release: ${id} regained the Not released notice`);
+  check(!page.includes('self-custody-v6'), `V6 release: ${id} links to self-custody-v6`);
+}
+check(/pinned when V6 is released/iu.test(v6CustodyPage), 'V6 release: self-custody draft lost its release deferral');
+const v6CustodyPattern = /\bsigners?\b|\bsigning\b|sign request|self[-_ ]custody|custody_signer|acu_planck|\bACU\b/iu;
+for (const [id, page] of Object.entries(v6PublishedPages)) {
+  check(!v6CustodyPattern.test(page), `V6 release: ${id} mentions self-custody`);
+}
+check(!v6CustodyPattern.test(cliPage), 'V6 release: reference/cli.md gained a signer row');
+const v6CapabilityRow = capabilitiesPage.split('\n').find((line) => line.startsWith('| Application Manifest V6 |')) ?? '';
+check(v6CapabilityRow.length > 0, 'V6 release: capabilities lacks the Application Manifest V6 row');
+check(!v6CustodyPattern.test(v6CapabilityRow), 'V6 release: the Application Manifest V6 capability row mentions self-custody');
+for (const id of expectedIds) {
+  const page = readFileSync(join(docsRoot, `${id}.md`), 'utf8');
+  check(!page.includes('self-custody-v6'), `V6 release: published page ${id} links to self-custody-v6`);
+}
+check(!v6ManifestPage.includes('acu_planck'), 'V6 release: reference/manifest-v6 regained the acu_planck row');
+check(
+  !v6IngressPage.includes('proof liskov application signer APP_REF'),
+  'V6 release: operate/private-ingress-v6 names proof liskov application signer APP_REF',
+);
+// BKLG-20261123-hyry: observed funding wording stays on the unreleased draft.
+{
+  const normalized = v6CustodyPage.replace(/[*`]/gu, '').replace(/\s+/gu, ' ').toLowerCase();
   for (const term of [
     'admitted launches', 'open reserves', 'settled amount in acu',
     'closed, amount unknown', 'count and reasons', 'unresolved holds',
     'observed spend', 'closed, cost not known', 'no_customer_funded_execution',
   ]) {
-    check(normalized.includes(term), `V6 candidate: ${id} omits observed funding wording: ${term}`);
+    check(normalized.includes(term), `V6 release: self-custody draft omits observed funding wording: ${term}`);
   }
   for (const obsolete of [
     'not yet a customer path', 'does not print a funding figure', 'does not render a funding figure',
     'this cli does not render it yet', 'v6_custody_execution_not_built',
   ]) {
-    check(!normalized.includes(obsolete), `V6 candidate: ${id} contains obsolete wording: ${obsolete}`);
+    check(!normalized.includes(obsolete), `V6 release: self-custody draft contains obsolete wording: ${obsolete}`);
+  }
+  for (const [id, page] of Object.entries(v6PublishedPages)) {
+    const published = page.replace(/[*`]/gu, '').replace(/\s+/gu, ' ').toLowerCase();
+    check(!published.includes('settled amount in acu'), `V6 release: ${id} still carries observed funding wording`);
   }
 }
-
 const v6CliVisibility = v6CandidateContract.cliCommandVisibility;
 check(
   v6CliVisibility?.sourceCommit === v6CandidateContract.identities?.cli?.sourceCommit &&
-    v6CliVisibility?.sourceCommit === v6CandidateContract.ownersReadAt?.['proof-cli-liskov'],
-  'V6 candidate: packaged CLI visibility must use the pinned CLI source commit',
+    v6CliVisibility?.sourceCommit === v6CandidateContract.ownersReadAt?.['proof-cli-liskov'] &&
+    v6CandidateContract.ownersReadAt?.['liskov-runtime-cargo'] === v6CandidateContract.identities?.runtimeHelper?.sourceCommit,
+  'V6 release: packaged CLI visibility must use the pinned CLI source commit',
 );
 const v6OwnerHiddenByCommand = v6CliVisibility?.hiddenByCommand ?? {};
 const v6Commands = v6CandidateContract.commands ?? [];
 check(
   JSON.stringify(v6Commands.map(({id}) => id).sort()) === JSON.stringify(Object.keys(v6OwnerHiddenByCommand).sort()),
-  'V6 candidate: command set differs from the packaged CLI visibility record',
+  'V6 release: command set differs from the packaged CLI visibility record',
 );
 for (const command of v6Commands) {
+  check(!command.id.includes('signer'), `V6 release: ${command.id} is a signer command on the published contract`);
   check(
     typeof command.hidden === 'boolean' && command.hidden === v6OwnerHiddenByCommand[command.id],
-    `V6 candidate: ${command.id} visibility differs from the pinned CLI`,
+    `V6 release: ${command.id} visibility differs from the pinned CLI`,
   );
 }
 for (const commandId of ['liskov application placement-refusals', 'liskov application placement-plan']) {
   check(
     v6Commands.some(({id}) => id === commandId) && v6ManifestPage.includes(`proof ${commandId}`),
-    `V6 candidate: manifest-v6 omits ${commandId}`,
+    `V6 release: manifest-v6 omits ${commandId}`,
   );
 }
+check(
+  v6IngressPage.includes('proof liskov runtime-ssh attachment endpoints APP_REF ATTACHMENT_ID')
+    && v6IngressTroublePage.includes('proof liskov runtime-ssh attachment endpoints APP_REF ATTACHMENT_ID'),
+  'V6 release: published pages omit the APP_REF endpoint read',
+);
+// Moved signer sentences keep APPLICATION_ID. The fixture records the v0.20.0 argument name APP_REF.
 for (const suffix of ['', ' pair', ' unpair']) {
   const commandId = `liskov application signer${suffix}`;
-  const command = v6Commands.find(({id}) => id === commandId);
+  const command = (v6SelfCustody.commands ?? []).find(({id}) => id === commandId);
   const invocation = `proof ${commandId} APPLICATION_ID${suffix === ' unpair' ? ' --yes' : ''}`;
-  check(command !== undefined && v6IngressPage.includes(invocation), `V6 candidate: private-ingress omits ${invocation}`);
+  check(
+    command !== undefined && command.args?.[0] === 'APP_REF' && v6CustodyPage.includes(invocation),
+    `V6 release: self-custody draft omits ${invocation}`,
+  );
+  check(command?.hidden === v6SelfCustody.visibility?.[commandId], `V6 release: ${commandId} visibility drifted`);
 }
-
 const v6PublicationRefusals = v6CandidateContract.publicationRefusals ?? [];
 const v6RefusalCodes = new Set(v6PublicationRefusals.map(({code}) => code));
-check(v6PublicationRefusals.length === 13 && v6RefusalCodes.size === 13, 'V6 candidate: expected 13 distinct integration publication refusals');
+check(v6PublicationRefusals.length === 13 && v6RefusalCodes.size === 13, 'V6 release: expected 13 distinct integration publication refusals');
 const [, v6RefusalSection = ''] = v6IngressTroublePage.split(/^## Publication is refused for an integration$/mu);
 const v6RefusalRows = [...v6RefusalSection.split(/^## /mu, 1)[0].matchAll(/^\| `(v6_integration_\w+)` \| (\d{3}) \| (.+) \|$/gmu)];
 for (const {code, status, ownerPath, ownerCommit} of v6PublicationRefusals) {
   check(
     /^v6_integration_\w+$/u.test(code) && Number.isInteger(status) &&
       typeof ownerPath === 'string' && ownerPath.length > 0 && /^[0-9a-f]{40}$/u.test(ownerCommit),
-    `V6 candidate: publication refusal lacks owner evidence: ${code}`,
+    `V6 release: publication refusal lacks owner evidence: ${code}`,
   );
   const rows = v6RefusalRows.filter(([, rowCode]) => rowCode === code);
-  check(rows.length === 1, `V6 candidate: troubleshooting table must list ${code} exactly once (found ${rows.length})`);
+  check(rows.length === 1, `V6 release: troubleshooting table must list ${code} exactly once (found ${rows.length})`);
   if (rows.length === 1) {
-    check(Number(rows[0][2]) === status, `V6 candidate: troubleshooting table must give ${code} HTTP ${status}`);
+    check(Number(rows[0][2]) === status, `V6 release: troubleshooting table must give ${code} HTTP ${status}`);
   }
 }
 for (const [, code] of v6RefusalRows) {
-  check(v6RefusalCodes.has(code), `V6 candidate: unknown integration refusal in troubleshooting table: ${code}`);
+  check(v6RefusalCodes.has(code), `V6 release: unknown integration refusal in troubleshooting table: ${code}`);
 }
 
 // BKLG-20261121-q47r: the offline core checks job 409696's recorded fixture.

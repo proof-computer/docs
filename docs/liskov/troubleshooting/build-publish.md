@@ -83,7 +83,7 @@ Match commit, CID, digest, authored digest, and release-intent digest.
 
 - `unknown_field`: remove or correct the property; manifests are strict.
 - `invalid_policy`: inspect the field path, type/bound, and cross-field rule.
-- wrong schema/version: use `proof.liskov.application-manifest` and `5` for
+- wrong schema/version: use `proof.liskov.application-manifest` and `5` or `6` for
   new publications.
 
 Do not copy a typed internal field into a recipe to “test” availability.

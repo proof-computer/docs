@@ -12,7 +12,7 @@ and support safer.
 | --- | --- | --- |
 | **Organization** | Long-lived | Isolation, team, plan, Service Credit, and ownership boundary. |
 | **Application** | Long-lived | Owns desired configuration, artifacts, deployments, evidence, and lifecycle. |
-| **Manifest** | Mutable source document | Strict customer-authored intent; new publications use retained V5. |
+| **Manifest** | Mutable source document | Strict customer-authored intent; new publications use retained V5 or Manifest V6. |
 | **Effective policy** | Immutable version | Server-normalized execution contract. |
 | **Artifact version** | Immutable | Exact bundle plus CID/digest and accepted provenance. |
 | **Deployment** | One attempt/generation | Liskov record of realizing an effective policy. |

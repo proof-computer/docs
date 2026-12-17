@@ -66,7 +66,7 @@ treasury authority to submit and settle Acurast work within customer-approved
 limits. It does not create a customer ACU wallet.
 
 **manifest** — The strict Application document a developer authors in a
-repository. New publications use retained Manifest V5, bound to an Application's
+repository. New publications use retained Manifest V5 or Manifest V6, bound to an Application's
 source; V4 draft import and publication are closed.
 
 **planck** — The smallest integer unit of ACU used by Acurast contracts. Liskov
@@ -110,4 +110,4 @@ an environment value.
 
 **V4** — Version 4 of the public Application manifest and effective-policy
 contracts. New V4 imports and publications are refused; existing V4 Applications
-keep running until they are retired, and new publication is V5.
+keep running until they are retired, and new publication is V5 or V6.

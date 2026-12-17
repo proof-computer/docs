@@ -11,7 +11,7 @@ This reference covers RC
 `sha256:549272988045e9357c4945850706569ed8dc7f0c6f419b7cf5c57d54b294bb10`.
 [Capabilities and limits](./capabilities.md) owns current availability.
 Existing [Application Manifest V4](./manifest-v4.md) Applications keep
-running until they are retired; new publication is V5.
+running until they are retired; new publication is V5 or V6.
 
 :::
 
@@ -352,7 +352,11 @@ The following are not gated V5 features; they are absent from the exact schema:
 - Tailscale, tunnel, or other SSH providers; and
 - `acu_planck` or other self-custody spend.
 
-Their old draft spellings are rejected as unknown fields or closed-union arms.
+[Application Manifest V6](./manifest-v6.md) now provides Tailscale integration,
+private HTTP ingress and health probes, Tailscale SSH, and manager, country
+and processor placement filters and spread. Public ingress, cohort membership,
+join and drain hooks, durable volumes, and tunnel SSH remain later. Their old
+draft spellings are rejected as unknown fields or closed-union arms on V5.
 
 ## Registered publication setup hold
 

@@ -31,9 +31,10 @@ This page is the availability owner. Guides contain only supported recipes.
 | Uptime Prober | Release-gated v1; an internal first-party acceptance fixture, not a supported customer offering |
 | OpenClaw offering | Release-gated v1; no versioned descriptor was present at the reviewed release |
 | Third-party Marketplace publishing/payouts | Not v1 |
-| Manifest V4 publication | Closed: a V4 manifest cannot be published; existing V4 Applications keep running until they are retired. Author retained Manifest V5. |
-| Manifest V4 draft import | Closed: new V4 imports are refused with `v4_publication_disabled`. Create an Application and bind retained Manifest V5 source instead. |
+| Manifest V4 publication | Closed: a V4 manifest cannot be published; existing V4 Applications keep running until they are retired. Author retained Manifest V5 or Manifest V6. |
+| Manifest V4 draft import | Closed: new V4 imports are refused with `v4_publication_disabled`. Create an Application and bind retained Manifest V5 or Manifest V6 source instead. |
 | Retained Manifest V5 / Policy V5 exact pair | v1; exact RC `sha256:549272988045e9357c4945850706569ed8dc7f0c6f419b7cf5c57d54b294bb10`, with one or two jobs and the retained source/runtime/schedule/spend/configuration/logging surface |
+| Application Manifest V6 | Released with Service Credits. Generation 98 accepts a V6 manifest paid with Service Credits. Observed on that path: country allow, and spread by manager and country, including a whole-application refusal before any reserve. JavaScript runs on Core. |
 | Local V5 manifest drafting with the liskov-policy skill | v1 authoring aid at skill release `1.0.0` (git tag `v1.0.0`). It writes a local `proof.liskov.application-manifest` version 5 file and runs `proof liskov application manifest validate`. It does not publish, deploy, reserve, or charge. Manifest V4 and schema version 6 are outside the skill. |
 | Retained V5 GitHub source import | v1; repository, allowed refs, workflow identity, and manifest path are bound to the Application by an organization admin before publication, and every build attests them; `liskov-github-actions` `v1.2.4` contains the exact-bound import (`aa1b83f`) |
 | Reusable GitHub build/pin/OIDC workflow | v1; moving `v2` tag from `v2.0.0`, at `v2.3.1` since 27 October 2026; from `v2.3.0` `acurast-app.yml` requires `organization-id`; the `v1` contract was verified at `v1.3.2` |
@@ -57,9 +58,9 @@ This page is the availability owner. Guides contain only supported recipes.
 | Liskov-hosted HTTP/SSH ingress | Not v1 |
 | Runtime SSH into your own running job, Liskov-operated relay | Preview on Developer and above; Liskov operates the relay and cannot read the session. The relay is a single machine: if it is lost, open sessions drop until it returns and you reconnect; your jobs are unaffected. If the processor relaunches the job's sandbox, managed SSH reconnects on its own, usually within a minute, under a new host key that CLI `0.16.0` and later ask you to confirm. A helper that stops cleanly, or an SSH sidecar that keeps failing, still ends managed SSH for that job until the next run; the job itself is unaffected. Relay traffic counts against your plan's included log volume and is charged at the log overage rate above it. A key's access can be withdrawn at once without republishing; a session already open drains rather than being cut |
 | Retained V5 managed Runtime SSH policy path | Preview on Developer and above; native-image-only `access.ssh.provider.kind: liskov_managed`, with organization operator keys snapshotted into each exact-job attachment (register at least one key before the Application's first launch); the relay's single-machine blast radius, the sandbox-relaunch reconnect, the helper/sidecar blast radius and metered relay traffic apply as on the row above |
-| Runtime SSH into your own running job, your own Tailscale network | Preview on Pro and above; listed as Roadmap in Integrations until a live policy version can name it; requires a Tailscale account you own |
+| Runtime SSH into your own running job, your own Tailscale network | Preview on Pro and above. Access is revoked by disabling the integration, which cannot be undone. It requires a Tailscale account you own. |
 | Native direct IPv6 peer discovery on retained V5 jobs | Internal, release-gated pilot; `liskov.discovery.v2` has a released immutable native helper `0.12.0`, runtime image/payload and serving producer for the internal Planetarium pilot on schemaVersion 5. Live two-peer acceptance and customer promotion remain gated. It is not a customer path, does not require V6 or Tailscale, and gives no placement or complete-membership guarantee. JavaScript and older images are outside the first scope |
-| Simultaneous jobs | Manifest V4 is v1 at exactly `1`; retained V5 is v1 at one or two jobs; higher schema ceilings are not availability |
+| Simultaneous jobs | Manifest V4 is v1 at exactly `1`; retained V5 is v1 at one or two jobs; V6 follows the organization's plan limit |
 | Organization Application cap on new starts | v1; `organization_over_plan_caps` with `feature: max_applications`, `used`, and `limit` refuses all customer publish/deploy, Run, and resume starts and fresh scheduled starts before spend. Already-running continuous renewals, recovery, and replacement continue through their usual checks. Pause keeps an Application slot; completed retirement releases it. CLI typed refusal output requires `0.17.0`. Run again, fixed-interval execution, and paid-plan activation retain their release gates. See [Application cap refusals](./statuses-actions-errors.md#application-cap-refusals) |
 | Organization job-slot pool | v1; enforced at publish, resume, run, and new scheduled starts. See [Job slots](../operate/pause-resume.md#job-slots) |
 | Open-market processor selection | v1 |
@@ -114,6 +115,6 @@ Frozen historical implementations and migration workflows are not customer
 features.
 
 Valid V4 syntax does not permit a new import or publication: both are refused
-with `v4_publication_disabled`. Use retained Manifest V5 for new publications.
+with `v4_publication_disabled`. Use retained Manifest V5 or Manifest V6 for new publications.
 Typed requests outside this matrix can return `unsupported_policy_feature`
 or `entitlement_exceeded`.

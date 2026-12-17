@@ -25,7 +25,7 @@ V5 document, bind your repository to the Application, and publish only a build
 that GitHub attested from that exact source.
 Existing [Manifest V4](../build/manifest-v4.md) Applications keep running
 until they are retired; a V4 manifest can no longer be published, so new
-publication is V5.
+publication is V5 or V6.
 
 ## Shared prerequisites
 
