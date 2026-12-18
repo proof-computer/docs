@@ -2909,6 +2909,33 @@ check(bootstrapStallNormalized.includes('three attempts in a row'),
   'bootstrap stall section loses the limit of three');
 check(bootstrapStallNormalized.includes('creates no customer Hold'),
   'bootstrap stall section does not say that no Hold is created');
+// BKLG-20261217-ocul: ADR-0334. One copy of each phrase, checked on its own
+// in the concept section and in the troubleshooting paragraph.
+const streakLimitSentence = 'Runtime has stopped responding during startup on three attempts in a row — automatic replacement is paused until a runtime starts successfully or the Application is published again.';
+const publishRearm = 'Publishing the Application again, or a runtime that starts successfully, clears that pause.';
+check(bootstrapStallNormalized.includes(streakLimitSentence),
+  'bootstrap stall section loses the streak-limit sentence');
+check(bootstrapStallNormalized.includes(publishRearm),
+  'bootstrap stall section loses publish re-arm');
+check(!bootstrapStallNormalized.includes('no further replacement for this window'),
+  'bootstrap stall section still says there is no further replacement for this window');
+check(!bootstrapStallNormalized.includes('does not clear that pause'),
+  'bootstrap stall section still says publishing does not clear that pause');
+const deploymentNormalized = deploymentTroubleshootingPage.replace(/\s+/g, ' ');
+const stallMarker = 'A runtime that stopped responding during startup is a separate release-gated case.';
+const stallStart = deploymentNormalized.indexOf(stallMarker);
+const stallEnd = deploymentNormalized.indexOf(' ## ', stallStart + stallMarker.length);
+const bootstrapStallTroubleshooting = stallStart >= 0
+  ? deploymentNormalized.slice(stallStart, stallEnd > stallStart ? stallEnd : undefined)
+  : '';
+check(bootstrapStallTroubleshooting.includes(streakLimitSentence),
+  'deployment troubleshooting loses the streak-limit sentence');
+check(bootstrapStallTroubleshooting.includes(publishRearm),
+  'deployment troubleshooting loses publish re-arm');
+check(!bootstrapStallTroubleshooting.includes('no further replacement for this window'),
+  'deployment troubleshooting still says there is no further replacement for this window');
+check(!bootstrapStallTroubleshooting.includes('does not clear that pause'),
+  'deployment troubleshooting still says publishing does not clear that pause');
 const bootstrapStallCapability = capabilitiesPage.split('\n').find((line) =>
   line.startsWith('| Early replacement of a retained V5 job whose runtime stops responding during startup |')) ?? '';
 check(bootstrapStallCapability.includes('Release-gated v1')

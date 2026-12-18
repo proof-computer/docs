@@ -172,14 +172,22 @@ for the accepted mode boundaries.
    Repeated publishing, Run, or retry does not prove recovery.
 
 A runtime that stopped responding during startup is a separate release-gated
-case. The runtime was contacted and never became Ready. After three attempts
-in a row with no successful start, automatic replacement pauses until a
-runtime starts successfully. Activity says "Runtime has stopped responding
-during startup on three attempts in a row — automatic replacement is paused
-until a runtime starts successfully." Coverage says "Startup stalled three
-times; replacement paused". Publishing the Application again does not clear
-that pause. A runtime that starts successfully does. The recovery creates no
-customer Hold. See
+case. The runtime was contacted and never became Ready, and Liskov replaces
+it. A replacement that also stops responding is replaced again in the same
+window. A streak counts replacements since the later of the member's last
+successful start and the Application's latest publication. After three buys
+in that streak, the next startup stall pauses automatic replacement. Each
+replacement takes its own reserve for the rest of the window, up to the
+per-job cap. Each streak can cost up to three extra registrations. A
+publication can start another bounded streak. Each buy is subject to authored
+spend ceilings and launch pacing, and shorter windows bound the cost of each
+replacement. Activity says "Runtime has stopped responding during startup on
+three attempts in a row — automatic replacement is paused until a runtime
+starts successfully or the Application is published again." Coverage says
+"Startup stalled three times; replacement paused" as an overlay. If Coverage
+already says "Runtime contact lost", that label stays and the overlay does
+not replace it. Publishing the Application again, or a runtime that starts
+successfully, clears that pause. The recovery creates no customer Hold. See
 [replacement custody](../concepts/replacement-custody.md#bootstrap-stall-in-retained-v5-jobs-release-gated).
 
 ## Execution report was not filed
