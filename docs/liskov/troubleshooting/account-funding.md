@@ -14,25 +14,18 @@ troubleshooting procedure yet. Do not submit payment details, retry a disabled
 control, or call an internal funding endpoint.
 :::
 
-## Liskov says it is invitation-only
+## Signing in opened a new, empty account
 
-Your sign-in worked. Liskov is invitation-only, and the identity you signed in
-with does not have a Liskov account yet, so none was created.
+Sign-ups are open, so signing in with an identity Liskov has not seen before
+creates a new account. If you expected organizations you already have, you
+probably signed in a different way from before.
 
-- If you have an invitation email, open the link in the **most recent** one.
-  Each invitation replaces the one before it, and each expires 14 days after it
-  was sent.
-- If the invitation page says the link is no longer active, request a new one.
-- If you do not have an invitation, request one through the
-  [wait-list form](https://form.typeform.com/to/pNe4ot4a).
-- If you already have a Liskov account, check you signed in with the same
-  identity — the GitHub account, or the email address, the account was created
-  with. Signing in a second way creates a second identity, which is not the
-  same account.
-
-Do not retry the sign-in repeatedly and do not forward your invitation link:
-the link is addressed to you, and signing in from it as somebody else does not
-admit them.
+- Sign out, then sign in with the same identity the account was created with:
+  the GitHub account, or the email address.
+- GitHub and an email link are **separate** accounts. Liskov cannot join them.
+- If someone invited you to their organization, open the link in the **most
+  recent** invitation email. Each invitation replaces the one before it, and
+  only the person it was sent to can accept it.
 
 ## GitHub sign-in does not complete
 

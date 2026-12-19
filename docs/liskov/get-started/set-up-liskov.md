@@ -8,13 +8,9 @@ description: Sign in with GitHub, select an organization, and read its existing 
 This setup establishes the identity and organization context that will own your
 Application.
 
-:::info Liskov is invitation-only
-Creating a new Liskov account requires an invitation. Signing in with an
-identity that does not already have an account will not create one; you will be
-shown an invitation-only notice instead. Request an invitation through the
-[wait-list form](https://form.typeform.com/to/pNe4ot4a). An invitation arrives
-by email as a single-use link that expires in 14 days; open the most recent one
-you were sent. This does not affect existing accounts, sessions, or CLI logins.
+:::info Sign-ups are open
+Anyone can create a Liskov account. You do not need an invitation: signing in
+for the first time creates your account.
 :::
 
 :::caution Release boundary
@@ -34,27 +30,24 @@ create an organization for personal, family, or household use. If you believe
 your use is business use and need help, contact
 [hello@proof.computer](mailto:hello@proof.computer).
 
-You need an invitation to Liskov, a GitHub account, and access to an existing
-Liskov organization. To
-continue to a deployment, that organization must already be eligible for the
-requested capability and have enough available Service Credits for its
-displayed reserve.
+You need a GitHub account or an email address you can open. To continue to a
+deployment, your organization must be eligible for the requested capability and
+have enough available Service Credits for its displayed reserve. A new
+organization starts with no Service Credits.
 
 ## 1. Sign in
 
-If you were invited, open the link in your invitation email. It opens a
-sign-in page addressed to you.
+Open the [Liskov Console](https://console.liskov.proof.computer). If someone
+invited you to their organization, open the link in your invitation email
+instead.
 
-Otherwise open the [Liskov Console](https://console.liskov.proof.computer).
-
-Either way, choose **Continue with GitHub**, or ask for an email sign-in link.
+Choose **Continue with GitHub**, or ask for an email sign-in link.
 Review the GitHub authorization and return to Liskov. If you asked for an email
 link, open it and choose **Sign in**. Each link works once, so ask for a new one
 if it says it can't be used.
 
-If you do not already have an account and have not been invited, Liskov tells
-you it is invitation-only and links the wait-list form. Your sign-in itself
-worked; nothing is broken and there is nothing to retry.
+If you do not already have an account, this first sign-in creates one. GitHub
+and an email link create **separate** accounts, so use the same one each time.
 
 Liskov uses this identity for your session and, when you bring a repository,
 to verify repository access. It does not make every repository visible to

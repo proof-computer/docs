@@ -25,7 +25,7 @@ address as your account, so a Google sign-in and an email sign-in link reach
 **the same account**. A GitHub sign-in reaches a **separate** account.
 
 Signing in never spends Service Credits. It starts a session, and — only for
-an address Liskov has admitted but has not seen before — creates the account.
+an address Liskov has not seen before — creates the account.
 
 ## One address, one account
 
@@ -100,22 +100,14 @@ says:
 Use an email sign-in link to the address you want to use, or confirm the
 address with Google and try again.
 
-## New accounts are invitation-only
+## New accounts
 
-A Google sign-in is admitted exactly as an email sign-in is. While new
-accounts are invitation-only, Liskov signs you in when:
+A Google sign-in is admitted exactly as an email sign-in is. Sign-ups are open:
+if no account exists for the address, the first sign-in creates one, and you do
+not need an invitation.
 
-- an account already exists for that address; or
-- you have a wait-list invitation sent to that address, compared without
-  regard to capital letters.
-
-Otherwise Liskov shows **Liskov is invitation-only right now**: your sign-in
-worked, and this visit did not create an account. Request an invitation
-through the [wait-list form](https://form.typeform.com/to/pNe4ot4a).
-
-If you already have an account from an email sign-in link, you do not need a
-new invitation to use Google with the same address: the account is already
-there.
+If you already have an account from an email sign-in link, Google with the same
+address opens that account. It does not create a second one.
 
 ## Accept an organization invitation
 
