@@ -2124,7 +2124,7 @@ for (const [fileId, required] of Object.entries({
   'concepts/trust-boundaries': ['briefly PROOF over TLS', 'Plaintext is not persisted', 'Private source is not private deployed code', 'cache reuse'],
   'build/artifacts-provenance': ['reusable GitHub pin action requires `none`', 'complete path is not supported today'],
   'troubleshooting/account-funding': [
-    'Liskov says it is invitation-only',
+    'Signing in opened a new, empty account',
     'There is no supported customer checkout',
     'Service Credit reads disagree',
     'subscription_intent_conflict',
@@ -2156,10 +2156,9 @@ for (const [pattern, message] of [
   [/\| Curated first-party Marketplace launch \| Release-gated v1;/, 'capability matrix does not gate Marketplace launch'],
   [/\| Uptime Prober \| Release-gated v1;/, 'capability matrix does not gate Uptime Prober'],
   [/\| Organization-gated processor record in Console \| v1;[^\n]+Enterprise \|/, 'capability matrix omits the released processor record or its Enterprise boundary'],
-  // BKLG-20260918-83o6: new-account creation became invitation-only when
-  // LISKOV_SIGNUP_WAITLIST was turned on. Existing sign-in stays v1; the
-  // availability transition is the part that must not silently regress.
-  [/\| GitHub sign-in; browser-confirmed CLI login \| v1 for an existing account\.[^\n]+invitation-only[^\n]+\|/, 'capability matrix does not state that new-account creation is invitation-only'],
+  // ADR-0338: sign-ups opened on 2026-12-19 when LISKOV_SIGNUP_WAITLIST was
+  // turned off. The availability transition must not silently regress.
+  [/\| GitHub sign-in; browser-confirmed CLI login \| v1\. \*\*Anyone can create an account\*\*:[^\n]+with no invitation\.[^\n]+\|/, 'capability matrix does not state that anyone can create an account'],
   [/\| Verify a job's signing key, artifact and processor attestation from public Acurast data \| Preview, open to anyone;/, 'capability matrix omits the public job-key verification preview'],
 ]) {
   check(pattern.test(capabilitiesPage), message);
@@ -2266,19 +2265,15 @@ for (const file of files) {
   }
 }
 
-// BKLG-20260918-83o6: the invitation-only boundary is only actionable if the
-// wait-list form is on the pages a turned-away visitor and a first-time reader
-// actually open, and the URL is exact.
-const WAITLIST_FORM_HREF = 'https://form.typeform.com/to/pNe4ot4a';
-for (const fileId of [
-  'reference/capabilities',
-  'get-started/set-up-liskov',
-  'troubleshooting/account-funding',
-]) {
-  const page = readFileSync(join(docsRoot, `${fileId}.md`), 'utf8');
-  check(page.includes('invitation-only'), `invitation-only boundary: ${fileId} does not state it`);
-  check(page.includes(WAITLIST_FORM_HREF), `invitation-only boundary: ${fileId} omits the wait-list form`);
+// ADR-0338: sign-ups are open. No page may send a new visitor to the retired
+// wait-list form or tell them an account needs an invitation.
+for (const file of walk(docsRoot).filter((path) => path.endsWith('.md'))) {
+  const page = readFileSync(file, 'utf8');
+  check(!/typeform\.com|wait-list|New accounts are invitation-only|Creating a new (?:Liskov )?account (?:requires an invitation|is invitation-only)/i.test(page),
+    `open sign-ups: ${idFor(file)} still sends new visitors to the wait-list`);
 }
+check(readFileSync(join(docsRoot, 'get-started/set-up-liskov.md'), 'utf8').includes('Anyone can create a Liskov account.'),
+  'open sign-ups: the setup page does not say anyone can create an account');
 
 // BKLG-20260926-7mtu: Activity event detail, its canonical link, the
 // originating-feed pager, Range, and the context column are merged in owner
@@ -2583,8 +2578,8 @@ for (const [token, meaning] of [
   ['Signing in never spends Service Credits.', 'no spend'],
   // ADR-0155 §4: the wait-list treats Google exactly as email.
   ['A Google sign-in is admitted exactly as an email sign-in is.', 'wait-list parity'],
-  ['**Liskov is invitation-only right now**', 'the wait-list screen'],
-  ['you do not need a\nnew invitation to use Google with the same address', 'a returning mailbox needs no second invitation'],
+  ['Sign-ups are open:', 'open sign-ups'],
+  ['Google with the same\naddress opens that account.', 'a returning mailbox reaches its existing account'],
   // ADR-0155 §5 and the invitation page (liskov-rs PR 1087, liskov-ui PR 189).
   ['A GitHub\n  sign-in proves no email address, so it cannot accept an invitation sent to\n  one.', 'GitHub cannot accept an email invitation'],
   ['**An invitation sent to a GitHub account** is accepted with GitHub', 'the GitHub-login invitation is unchanged'],
