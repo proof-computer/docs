@@ -1,20 +1,13 @@
 ---
-title: Read USD Service Credits
-description: Read an organization's available, reserved, and used Service Credits while customer funding remains release-gated.
+title: USD Service Credits
+description: Add Service Credits by card and read an organization's available, reserved, and used amounts.
 ---
 
-# Read USD Service Credits
+# USD Service Credits
 
 USD Service Credits are the only customer balance. They are a non-transferable
 prepaid claim against Liskov service, not a bank account, stablecoin, crypto
 token, or withdrawable wallet.
-
-:::caution Customer funding is release-gated
-Plan selection, terms acceptance, Stripe checkout, and issuance of new Service
-Credits are not yet supported customer flows. Current production acceptance is
-limited to internal first-party organizations that are already pre-funded. Do
-not submit payment details or call an internal funding endpoint.
-:::
 
 ## Read the balance
 
@@ -44,13 +37,6 @@ unavailable, not zero. This execution's own amounts are written exactly, to six
 decimals; see [How amounts are written](#how-amounts-are-written). Opening the
 page does not move Service Credits.
 
-The release-gated refund flow sets aside purchased credit when a refund is
-accepted. That value cannot also pay for a deployment or platform usage, or fund
-another refund. The Ledger shows a **Refund hold** until the payment outcome is
-confirmed. Success replaces the hold with one refund debit; a confirmed failed
-or canceled refund releases it. An uncertain outcome keeps the value held while
-it is reconciled. Promotional credit is never refundable.
-
 CLI reads are also available:
 
 ```bash
@@ -61,27 +47,28 @@ proof liskov organization billing ORGANIZATION_ID
 These commands are read-only.
 
 The billing projection and transaction history are authoritative for the
-selected organization. A visible plan or checkout control does not change the
-release classification. If a control is disabled or unavailable, do not seek
-an internal workaround.
+selected organization.
 
-Checkout availability is reported by the server. A temporary pause stops new
-card purchases while already-paid purchases continue through verification.
-Existing Service Credits and billing history remain available. A successful
-redirect alone does not prove credit issuance; verify the ledger.
+## Add Service Credits
 
-The billing read retains `addFunds.checkoutAvailable` and adds
-`addFunds.checkoutAdmission` with `enabled`, `configured`, `available`, and
-`reason`. Use `proof liskov organization billing ORGANIZATION_ID --json` to inspect these server
-fields. If an older server omits them, that response does not report Checkout
-availability. A displayed balance alone does not prove that purchases are enabled.
-These readbacks do not remove the release gate.
+You need the **Admin** role.
 
-The release-gated Checkout contract treats the amount entered as the pre-tax
-Service Credit face value. Stripe calculates applicable VAT from the customer's
-billing details and shows subtotal, tax, and total before payment. VAT is
+1. Open **Billing & funding** and find **Add funds**.
+2. Choose or enter an amount in USD, before tax, and choose **Add funds**.
+3. Check the subtotal, tax, and total on Stripe, then pay.
+
+The amount you enter is the Service Credit you receive. Stripe calculates
+applicable VAT from your billing details. VAT is
 collected separately: it never becomes Service Credit and never increases what
 an organization can spend.
+
+The credit appears in the **Ledger** once Stripe confirms the payment. If it
+does not, see [Checkout reports a temporary pause](../troubleshooting/account-funding.md#checkout-reports-a-temporary-pause)
+before paying again.
+
+`proof liskov organization billing ORGANIZATION_ID --json` reports whether card
+purchases are open in `addFunds.checkoutAdmission` (`enabled`, `configured`,
+`available`, and `reason`).
 
 Liskov uses its treasury to settle Acurast reward and network fees. You do not
 deposit ACU or USDC, manage an Acurast wallet, perform a swap, or withdraw the
@@ -141,4 +128,4 @@ Zero and missing figures are never confused:
 Confirm the organization ID, available/reserved/used amounts, transaction
 history, and displayed currency. If a read appears stale or belongs to the
 wrong organization, use
-[Sign-in, organization, and Service Credit reads](../troubleshooting/account-funding.md).
+[Sign-in, organization, and funding](../troubleshooting/account-funding.md).

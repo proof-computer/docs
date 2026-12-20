@@ -36,13 +36,8 @@ The GitHub path needs:
   Application's source;
 - Node.js 22 or later, pnpm, and the `proof` CLI with
   `@proof-computer/proof-cli-liskov` `0.14.0`; and
-- enough already-available USD Service Credits for the displayed reserve when
-  you publish.
-
-Customer plan selection, terms acceptance, Stripe checkout, and issuance of
-new Service Credits are release-gated. You can read an existing organization's
-balance, reservations, and ledger, but there is no supported customer add-funds
-path yet.
+- enough available [USD Service Credits](../organizations/service-credits.md#add-service-credits)
+  for the displayed reserve when you publish.
 
 You do not need an Acurast account, processor, mnemonic, or ACU wallet for the
 default managed-custody path.

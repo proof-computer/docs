@@ -31,8 +31,7 @@ proof plugins install @proof-computer/proof-cli-liskov@0.17.0
 
 A refused publish, Run, or resume exits nonzero. Earlier documented plugin
 `0.14.0` does not preserve this typed refusal envelope. Updating the plugin
-does not enable release-gated Run again, fixed-interval execution, or paid
-billing paths. Use [the cap troubleshooting steps](../troubleshooting/billing-retirement.md#organization-is-over-its-application-cap)
+does not enable release-gated Run again or fixed-interval execution. Use [the cap troubleshooting steps](../troubleshooting/billing-retirement.md#organization-is-over-its-application-cap)
 to reduce usage and verify it before retrying.
 
 ## Session
@@ -57,9 +56,10 @@ session file.
 | `organization service-credits [SELECTOR]` | Read available, reserved, and used Service Credits. |
 | `organization billing transactions [SELECTOR]` | Page through ledger transactions with `--limit` and `--before`. |
 
-These commands are read-only. Customer plan changes, terms acceptance, Stripe
-checkout, and new Service Credit issuance are release-gated; a Console control
-does not make them supported. `organization use` changes the persistent
+The billing commands are read-only;
+[change the plan](../organizations/change-plan.md) or
+[add Service Credits](../organizations/service-credits.md#add-service-credits) in
+the Console. `organization use` changes the persistent
 organization for the session.
 
 ## Choose an organization for one command

@@ -69,8 +69,8 @@ decision ID, disposition, next action, and evidence timestamp.
 
 Examples:
 
-- when funding is insufficient, verify the existing balance and stop; customer
-  Stripe checkout and new Service Credit issuance remain release-gated;
+- when funding is insufficient,
+  [add Service Credits](../organizations/service-credits.md#add-service-credits);
 - provide a required managed variable or secret;
 - validate and publish a corrected retained Manifest V5 through the
   [bound source path](../build/validate-import-publish.md) after a validation

@@ -12,11 +12,6 @@ end, what happens to the money?**
 It covers deployment settlement only. Account-level charges are separate and do
 not appear here.
 
-:::caution
-Customer Stripe checkout and new Service Credit issuance are release-gated. See
-[Read USD Service Credits](service-credits.md).
-:::
-
 ## What the network actually consumes
 
 Liskov commits a bounded Acurast reward for your deployment, within the
@@ -112,7 +107,7 @@ deployment. Never infer a charge by subtracting two displayed balances.
 ## Related
 
 - [Per-job caps, reserves, and final charges](charges.md) — the money lifecycle.
-- [Read USD Service Credits](service-credits.md) — balances, history, and
+- [USD Service Credits](service-credits.md) — balances, history, and
   promotional credit.
 - [Spend limits](../configure/spend-limits.md) — the caps you author.
 - [Costs and custody model](../concepts/costs-custody.md) — why you hold no

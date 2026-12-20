@@ -34,5 +34,5 @@ Liskov workload.
 
 GitHub supplies source and workflow identity; IPFS identifies artifact bytes;
 Telegram and your APIs provide application outcomes. Each remains independently
-operated, priced, and trusted. Stripe is the intended USD funding processor,
-but customer checkout and Service Credit issuance remain release-gated.
+operated, priced, and trusted. Stripe processes card payments for plans and
+Service Credits.

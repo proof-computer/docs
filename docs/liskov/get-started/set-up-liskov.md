@@ -1,6 +1,6 @@
 ---
 title: Set up Liskov
-description: Sign in with GitHub, select an organization, and read its existing Service Credit state.
+description: Sign in, create or join an organization, and add Service Credits.
 ---
 
 # Set up Liskov
@@ -13,16 +13,6 @@ Anyone can create a Liskov account. You do not need an invitation: signing in
 for the first time creates your account.
 :::
 
-:::caution Release boundary
-Plan selection, terms acceptance, Stripe checkout, and issuance of new USD
-Service Credits are release-gated. A paid plan is not usable merely because a
-plan id was written; it becomes usable only after reconciled Stripe/Autumn
-payment state. Production paid billing is switched on but still in acceptance,
-not supported customer behavior. Marketplace and Uptime
-Prober are also limited to internal first-party engineering acceptance. This
-page does not provide a customer funding or Marketplace launch path.
-:::
-
 ## Before you begin
 
 Liskov is available only for business use by people aged 18 or over. Do not
@@ -31,9 +21,8 @@ your use is business use and need help, contact
 [hello@proof.computer](mailto:hello@proof.computer).
 
 You need a GitHub account or an email address you can open. To continue to a
-deployment, your organization must be eligible for the requested capability and
-have enough available Service Credits for its displayed reserve. A new
-organization starts with no Service Credits.
+deployment, your organization needs enough available Service Credits for its
+displayed reserve. A new organization starts with no Service Credits.
 
 ## 1. Sign in
 
@@ -66,29 +55,28 @@ The organization owns:
 
 - Applications and their evidence;
 - members and roles;
-- capability and commercial-readiness state; and
+- its plan; and
 - USD Service Credits and billing records.
 
 Use the organization switcher before launching if you belong to more than one
 organization. Moving to another organization changes the resources and balance
 you are viewing; it does not transfer an Application.
 
-## 3. Read Service Credit state
+## 3. Add Service Credits
 
-Open **Billing & funding** and read the available, reserved, and used Service
-Credit amounts. These reads are supported; the presence of checkout or plan
-controls does not make those mutations available.
+Open **Billing & funding** to read the available, reserved, and used Service
+Credit amounts. An organization admin can
+[add Service Credits](../organizations/service-credits.md#add-service-credits)
+by card there.
 
-Do not submit payment details or call an internal endpoint to add credit. If
-the organization does not already have enough available Service Credits, stop
-before publication or deployment.
+Every organization starts on the Free plan. To raise its limits,
+[change the plan](../organizations/change-plan.md).
 
 ## Verify
 
 Before continuing, confirm that:
 
-- the intended organization is active;
-- the organization is eligible for the requested capability; and
+- the intended organization is active; and
 - **Available** Service Credits are greater than zero.
 
 A displayed **Reserved** amount is already held for in-progress work and is
@@ -97,8 +85,7 @@ not available for a new launch.
 ## Next
 
 - [Deploy from GitHub](./github.md) with the checked Manifest V5 starter. You
-  can build and validate it before the organization has credits; stop before
-  publication if **Available** is not enough.
+  can build and validate it before the organization has credits.
 
 If sign-in, organization, or balance state does not update, use
-[Sign-in, organization, and Service Credit reads](../troubleshooting/account-funding.md).
+[Sign-in, organization, and funding](../troubleshooting/account-funding.md).

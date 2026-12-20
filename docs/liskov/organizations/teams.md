@@ -12,10 +12,7 @@ move when you switch to another organization.
 ## Create or switch
 
 Create an organization from the Console organization switcher. You become its
-owner and admin, and the new organization becomes active. Plan selection, terms
-acceptance, Stripe checkout, and new Service Credit issuance remain
-release-gated. An eligible deployment therefore requires an organization that
-already has enough available Service Credits.
+owner and admin, and the new organization becomes active on the Free plan.
 
 New organizations are business-only. Enter **Country where your business is
 established** as a two-letter country code and affirm the separate,
@@ -69,28 +66,27 @@ over yourself. Revoking an invitation stops its link immediately.
 
 ## Seats
 
-Every plan includes a number of seats. A seat is held by each member of the
+Each plan includes a number of seats:
+
+| Plan | Seats |
+| --- | --- |
+| Free | 1 |
+| Developer | 3 |
+| Pro, Business, Scale, and Enterprise | Unlimited |
+
+A seat is held by each member of the
 organization and by each pending invitation, because an invitation that is
 accepted becomes a member. An invitation that would take the organization past
 its allowance is refused, and the refusal names the seats in use and the
 allowance.
 
-To make room, revoke a pending invitation, remove a member, or move to a plan
-with more seats. There is no seat overage: Liskov does not admit the invitation
+To make room, revoke a pending invitation, remove a member, or
+[move to a plan with more seats](./change-plan.md). There is no seat overage: Liskov does not admit the invitation
 and bill you for it.
 
 The Team page shows the count beside the members list and again under the
 pending invitations, so you can see the seats already promised before you invite
 anyone.
-
-:::note[Paid plans are not yet purchasable]
-
-Paid plan activation is release-gated (see
-[Capabilities and limits](../reference/capabilities.md)), so every organization
-currently resolves to the Free allowance of **one seat**. Until paid activation
-is available, contact support if you need to add members.
-
-:::
 
 ## Manage membership
 

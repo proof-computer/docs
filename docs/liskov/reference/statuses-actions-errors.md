@@ -232,10 +232,9 @@ If the cap cannot be read, Liskov refuses with
 `organization_plan_caps_unavailable`; that is not evidence that usage exceeds
 the cap. Try again shortly.
 
-Retire enough Applications to bring `used` within `limit`, or restore a
-plan/payment state with an adequate resolved allowance in an enabled billing
-environment. **Pausing does not release an Application slot.** Customer
-paid-plan activation remains [release-gated](./capabilities.md). Follow the
+Retire enough Applications to bring `used` within `limit`, or
+[move to a plan with a higher limit](../organizations/change-plan.md).
+**Pausing does not release an Application slot.** Follow the
 [verification and safe next steps](../troubleshooting/billing-retirement.md#organization-is-over-its-application-cap).
 
 ## Organization business-eligibility errors

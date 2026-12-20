@@ -78,6 +78,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'organizations/teams',
         'organizations/roles',
+        'organizations/change-plan',
         'organizations/service-credits',
         'organizations/charges',
         'organizations/network-costs-and-outcomes',

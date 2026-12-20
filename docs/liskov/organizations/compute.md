@@ -304,7 +304,7 @@ either way.
 
 If Compute refuses to open, check that you are signed in and that the
 organization selected in the Console is one you are an active member of. See
-[Sign-in, organization, and Service Credit reads](../troubleshooting/account-funding.md).
+[Sign-in, organization, and funding](../troubleshooting/account-funding.md).
 
 ## Read the response
 
