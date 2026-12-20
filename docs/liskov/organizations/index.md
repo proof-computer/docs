@@ -1,6 +1,6 @@
 ---
 title: Organizations & billing
-description: Manage organization access and read Service Credit, charge, and billing history.
+description: Manage organization access, plans, Service Credits, and billing history.
 ---
 
 # Organizations & billing
@@ -10,7 +10,8 @@ other Liskov work. Every Application belongs to one organization.
 
 - [Organizations and teams](./teams.md)
 - [Roles and access](./roles.md)
-- [Read USD Service Credits](./service-credits.md)
+- [Change your organization's plan](./change-plan.md)
+- [USD Service Credits](./service-credits.md)
 - [Per-job caps, reserves, and final charges](./charges.md)
 - [What each deployment outcome costs](./network-costs-and-outcomes.md)
 - [Billing records and notifications](./records-notifications.md)
@@ -31,7 +32,3 @@ The Console splits money across three Manage pages and one plans surface:
 - **Plans** (`/organizations/new/plan`) — the catalog for a new or existing
   organization. It is not a wizard step; the organization already exists on
   Free when it renders.
-
-Customer plan selection, terms acceptance, Stripe checkout, and new Service
-Credit issuance remain release-gated. Existing balance and ledger **reads** are
-supported. A visible plan or checkout control is not issuance.

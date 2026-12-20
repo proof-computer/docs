@@ -67,9 +67,7 @@ session logs alike:
 | Scale | 90 days |
 | Enterprise | 90 days |
 
-Export records you need before their window ends. The plan catalog is available
-to read, but paid-plan activation remains release-gated; a visible plan does
-not by itself change an organization's current allowance.
+Export records you need before their window ends.
 
 Application logs are selected by customer code. They can explain business
 behavior but are not an authoritative lifecycle ledger. Treat any accidental

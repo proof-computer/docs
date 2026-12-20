@@ -96,10 +96,8 @@ to bring `used` within `limit`, then check the count again. Exactly at the cap
 (`used <= limit`) passes this check. Starting retirement alone does not free
 capacity: wait until it completes and the Application is Retired.
 
-An adequate resolved plan/payment state can also clear the refusal in an
-enabled billing environment; customer paid-plan activation remains
-[release-gated](../reference/capabilities.md). If you cannot retire enough
-Applications, contact support before retrying. The [troubleshooting steps](../troubleshooting/billing-retirement.md#organization-is-over-its-application-cap)
+[Moving to a plan with a higher limit](../organizations/change-plan.md) also
+clears the refusal. The [troubleshooting steps](../troubleshooting/billing-retirement.md#organization-is-over-its-application-cap)
 explain how to read and verify the count.
 
 ## Job slots
@@ -114,10 +112,6 @@ Each plan gives the organization a pool of job slots:
 | Business | 250 |
 | Scale | 1,000 |
 | Enterprise | By contract |
-
-The plan catalog is available to read, but paid-plan activation remains
-release-gated; a visible plan does not by itself change an organization's
-current allowance.
 
 An organization's usage is the sum of `deployment.jobs` over its active
 Applications. Retries, replacement jobs, and the overlap while one job hands

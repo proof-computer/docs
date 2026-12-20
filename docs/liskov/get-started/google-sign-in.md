@@ -154,4 +154,4 @@ the person it was sent to. Do not forward your invitation link.
 | An invitation keeps saying it was sent to another address | Sign out with **Sign in as someone else**, then sign in with Google or an email link as the invited address. |
 
 For other sign-in and invitation problems, see
-[Sign-in, organization, and Service Credit reads](../troubleshooting/account-funding.md).
+[Sign-in, organization, and funding](../troubleshooting/account-funding.md).

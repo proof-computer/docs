@@ -11,7 +11,7 @@ description: Read settled Service Credit spend by day and consumption kind over 
 The Billing **Spend** page is not released. No organization can open it yet,
 and the billing read that serves its figures is not verified in production.
 [Capabilities and limits](../reference/capabilities.md) owns what is
-available, and [Read USD Service Credits](./service-credits.md) describes the
+available, and [USD Service Credits](./service-credits.md) describes the
 Billing & funding page you can use today.
 
 This page is written as though final so that the contract can be reviewed
@@ -157,7 +157,7 @@ Spend keeps three situations apart, and never shows one as another:
 - **The read failed.** Spend shows that billing could not be read, and draws
   no figures. It does not show zeros in their place, because zero would be a
   claim that you were charged nothing. Reload the page; if it keeps failing,
-  use [Sign-in, organization, and Service Credit reads](../troubleshooting/account-funding.md).
+  use [Sign-in, organization, and funding](../troubleshooting/account-funding.md).
 
 ## Read the same figures as JSON
 

@@ -8,10 +8,8 @@ description: Resolve insufficient credits, long-lived reserves, settlement revie
 ## Insufficient Service Credits
 
 Confirm the active organization and read available versus reserved credit.
-Review the deployment's per-job cap and the reserve a run needs. Customer
-Stripe checkout and new Service Credit issuance are release-gated. If an
-existing organization lacks available credit, stop before retrying and contact
-support; do not call an internal funding endpoint. The customer does not fund a crypto wallet.
+Review the deployment's per-job cap and the reserve a run needs, then
+[add Service Credits](../organizations/service-credits.md#add-service-credits).
 
 A balance change does not necessarily retry a blocked deployment. Return to
 the Action Plan.
@@ -52,11 +50,9 @@ release-gated.
    within it. Then return to the Action Plan or retry the intended supported
    start; clearing this cap does not bypass policy, credit, or other limits.
 
-An adequate resolved plan/payment state is another way back in an enabled
-billing environment. Customer paid-plan activation and funding remain
-[release-gated](../reference/capabilities.md); a plan name or Service Credit
-balance alone does not raise the allowance. If you cannot retire enough
-Applications, contact support with the organization ID, code, `feature`,
+[Moving to a plan with a higher limit](../organizations/change-plan.md) is
+another way back; adding Service Credits does not raise the allowance. If
+neither works, contact support with the organization ID, code, `feature`,
 `used`, `limit`, and timestamp before retrying.
 
 If `feature` is `organization_job_slots`, use the separate [job-slot remedies](../operate/pause-resume.md#job-slots):

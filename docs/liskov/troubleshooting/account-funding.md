@@ -1,18 +1,9 @@
 ---
-title: Sign-in, organization, and Service Credit reads
-description: Resolve GitHub session, organization selection, invitation, and read-only Service Credit problems safely.
+title: Sign-in, organization, and funding
+description: Resolve GitHub session, organization selection, invitation, plan, and Service Credit problems safely.
 ---
 
-# Sign-in, organization, and Service Credit reads
-
-:::caution Release boundary
-Plan selection, terms acceptance, Stripe checkout, and issuance of new Service
-Credits are release-gated. Writing a plan id does not activate a paid plan.
-Production paid billing is switched on but still in acceptance, not supported
-customer behavior. There is no supported customer checkout
-troubleshooting procedure yet. Do not submit payment details, retry a disabled
-control, or call an internal funding endpoint.
-:::
+# Sign-in, organization, and funding
 
 ## Signing in opened a new, empty account
 
@@ -74,18 +65,11 @@ Use `whoami --organization SELECTOR --json` to compare
 `organizationContext.effective` with `organizationContext.sessionDefault`.
 The command override must not change the latter.
 
-## A commercial or funding control is unavailable
+## A plan or funding control is unavailable
 
-This is the expected customer posture while the commercial gate remains. You
-can read **Account**, **Billing & funding**, and **Ledger**, and you can open
-the **Plans** surface, but production paid billing is still in acceptance. A visible
-plan, checkout, or Stripe portal control does not override this boundary. Do
-not submit payment details, retry a disabled control, or call an internal
-funding endpoint.
-
-A configured Stripe supplier/VAT profile and a deployed Checkout implementation
-also do not change this release boundary. Customer payment starts only after the
-commercial enablement gate and the documented production journey pass.
+Only an organization **Admin** can change the plan or add funds. If you are an
+admin and the control is still disabled, contact support with the organization
+ID and UTC time.
 
 ## Checkout reports a temporary pause
 
@@ -98,8 +82,7 @@ time and receipt reference. Never send card details, credentials or payment link
 
 `stripe_not_configured`, `public_base_url_not_configured`, or
 `stripe_webhook_not_configured` mean payment configuration is unavailable.
-Use existing Service Credits or contact support. Customers cannot change these
-controls, and the release gate above remains in force.
+Use existing Service Credits or contact support.
 
 ## A subscription request reports a conflict
 
@@ -111,8 +94,7 @@ around an uncertain payment. Contact support with the organization ID, UTC
 time, and error code; do not include payment links or credentials.
 
 An unknown action reports `subscription_action_invalid`; an unsupported
-interval reports `subscription_interval_invalid`. These errors do not enable
-paid billing or provide a supported route around the release gate above.
+interval reports `subscription_interval_invalid`.
 
 ## Subscription change has an uncertain outcome
 
@@ -134,8 +116,7 @@ processed. Refresh its status instead of starting another request.
 `subscription_command_blocked` means an earlier subscription request for the
 organization still has an unresolved outcome. A different request key does not
 bypass that wait. `subscription_payment_action_pending` means an earlier request
-still needs payment or payment authentication. In an enabled billing environment,
-an organization billing admin can use **Continue payment** when it appears in
+still needs payment or payment authentication. An organization billing admin can use **Continue payment** when it appears in
 the account's subscription section. This retrieves the existing request's payment
 link; opening it does not start another subscription request. A trial's payment
 action remains accessible only to the person who started that trial.
@@ -144,7 +125,7 @@ If the link is pending, refresh the subscription status. If it has expired or is
 unavailable, contact support with the organization and request reference. Do not
 create a new subscription request to recover a link. Recovery links are available
 for at most 24 hours from capture, and may expire sooner at the provider. Never
-share the link. Production paid billing remains release-gated.
+share the link.
 
 `subscription_mutations_paused` or `subscription_writer_fenced` means subscription
 changes are temporarily unavailable. Status reads remain available. A paused
@@ -153,8 +134,6 @@ request does not start a new trial; an already admitted trial stays spent.
 `subscription_command_rejected` is a recorded refusal. Repeating its key does
 not issue another provider request. Contact support with the organization ID,
 request key, UTC time, and error code before attempting another change.
-
-These statuses do not change the production paid-billing release gate above.
 
 ## Service Credit reads disagree
 

@@ -111,9 +111,8 @@ bounds, and diagnostics. It does not reserve or spend Service Credits.
 After a clean preflight, run the same command with `--yes` in place of
 `--dry-run`. The source-evidence and expected-pointer flags remain required.
 Publication commits an immutable effective policy and can start a deployment
-and reserve Service Credits. Stop if the organization does not already have
-enough available credits; customer checkout and new issuance remain
-release-gated.
+and reserve Service Credits. If the organization does not have enough available
+credits, [add some](../organizations/service-credits.md#add-service-credits) first.
 
 If the document, source binding, or pointer changes, read the current state and
 review a fresh preflight before confirming. Do not repeat a spend-bearing

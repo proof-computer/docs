@@ -1,18 +1,9 @@
 ---
-unlisted: true
 title: Change your organization's plan
 description: Choose a plan and billing interval in the Console, check the quoted charges and effective date, and confirm the change.
 ---
 
 # Change your organization's plan
-
-:::danger[Not released]
-
-Console plan changes are release-gated. The steps below describe the planned
-customer flow. Check [Capabilities and limits](../reference/capabilities.md) for
-current availability.
-
-:::
 
 ## Choose a plan and billing interval
 

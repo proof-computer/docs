@@ -64,6 +64,7 @@ const baseExpectedIds = [
   'organizations/index',
   'organizations/teams',
   'organizations/roles',
+  'organizations/change-plan',
   'organizations/service-credits',
   'organizations/charges',
   'organizations/network-costs-and-outcomes',
@@ -204,8 +205,6 @@ const unlistedIds = new Set([
   'organizations/spend-analysis',
   // The Compute guide, prepared from the committed Compute route vectors (BKLG-20260923-5y9y); BKLG-20260922-j7nu promotes it.
   'organizations/compute',
-  // BKLG-20260926-t3sj prepares this guide. BKLG-20260926-d8pf owns deployed acceptance.
-  'organizations/change-plan',
   // The Google sign-in and invitation guide, prepared from ADR-0155 and the merged Google packets (BKLG-20260923-v8en); BKLG-20260921-spd9 promotes it.
   'get-started/google-sign-in',
   // The Console New application guide, prepared from the merged Console flow (BKLG-20260922-1g4v); BKLG-20260624-8s1v promotes it into the GitHub guide.
@@ -593,8 +592,9 @@ check(
   'teams page does not warn that resending retires the previous invitation link',
 );
 check(
-  /every organization\s+currently resolves to the Free allowance of \*\*one seat\*\*/.test(teamsPage),
-  'teams page omits the release-gated single-seat reality',
+  teamsPage.includes('| Free | 1 |') && teamsPage.includes('| Developer | 3 |')
+    && teamsPage.includes('| Pro, Business, Scale, and Enterprise | Unlimited |'),
+  'teams page omits the seats each plan includes',
 );
 check(
   /\| Organizations, persistent and request-scoped CLI selection, team invitations, assignable roles \| v1; the plan seat allowance is enforced at invite time with no overage/.test(capabilitiesPage),
@@ -797,7 +797,6 @@ check(
   'public Liskov docs carry a runtime-image caller recipe while the path is Internal',
 );
 check(!liskovIndexPage.includes('./get-started/marketplace.md'), 'Liskov landing page recommends release-gated Marketplace launch');
-check(!/Choose \*\*Add funds\*\*/i.test(setupPage), 'setup page contains a release-gated add-funds recipe');
 check(setupPage.includes('Business use only'), 'setup page omits the business-only creation gate');
 check(setupPage.includes('not pre-selected'), 'setup page does not state the eligibility checkbox default');
 check(/Country where your business is\s+established/.test(teamsPage), 'organizations page omits the business-country field');
@@ -967,7 +966,7 @@ for (const [page, content] of [['reference', capReference], ['troubleshooting', 
   const normalized = normalizedCapText(content);
   for (const token of ['organization_over_plan_caps', 'max_applications', 'used', 'limit',
     'publish/deploy', 'Run', 'resume', 'once', 'interval', 'continuous',
-    'renew', 'recovery', 'replacement', 'before', 'spend', 'release-gated',
+    'renew', 'recovery', 'replacement', 'before', 'spend',
     'organization_plan_caps_unavailable', 'Pausing does not release an Application slot',
     'used <= limit', '0.17.0']) {
     check(normalized.toLowerCase().includes(token.toLowerCase()), `Application cap ${page} omits ${token}`);
@@ -986,7 +985,7 @@ for (const token of [applicationCapContract.applicationCap.billingCountPath, app
 }
 for (const [page, content] of [['pause/resume', pauseResumePage], ['retirement', retirementPage]]) {
   for (const token of ['organization_over_plan_caps', 'max_applications', 'used', 'limit',
-    'Pausing does not release an Application slot', 'Retired', 'release-gated']) {
+    'Pausing does not release an Application slot', 'Retired', 'change-plan.md']) {
     check(normalizedCapText(content).includes(token), `Application cap ${page} omits ${token}`);
   }
 }
@@ -1029,11 +1028,17 @@ check(
   'artifact-pin helper still defaults to the retiring apex',
 );
 check(!/^## \d+\./m.test(marketplaceStartPage), 'Marketplace release-boundary page contains a step-by-step launch recipe');
-check(!/continue to Stripe|complete the Stripe checkout/i.test(serviceCreditsPage), 'Service Credit read page contains a release-gated checkout recipe');
+check(serviceCreditsPage.includes('## Add Service Credits') && serviceCreditsPage.includes('**Add funds**'), 'Service Credit page omits the add-credit task');
 check(/VAT is\s+collected separately: it never becomes Service Credit/.test(serviceCreditsPage), 'Service Credit read page omits the VAT/credit boundary');
 check(recordsNotificationsPage.includes('subtotal before tax, VAT/tax, and total'), 'billing records page omits the typed invoice tax breakdown');
-check(capabilitiesPage.includes('mints only the pre-tax Service Credit face value'), 'capability matrix omits the release-gated Checkout tax boundary');
-check(capabilitiesPage.includes('card Checkout is switched on in production while Liskov completes billing acceptance') && !/checkout is disabled for customer use|Production paid billing is not enabled/.test(capabilitiesPage), 'capability matrix misstates the 2026-12-17 Checkout admission (on, in acceptance, still release-gated)');
+check(capabilitiesPage.includes('mints only the pre-tax Service Credit face value'), 'capability matrix omits the Checkout tax boundary');
+// The owner bought a plan in production on 2026-12-20. Billing is ordinary
+// customer behaviour, so no page may bring back a billing release warning.
+for (const file of files.filter((file) => !idFor(file).startsWith('legal/'))) {
+  const text = readFileSync(file, 'utf8').replace(/\s+/g, ' ');
+  check(!/(?:checkout|issuance|paid[- ]plan activation|customer funding|paid billing)[^.|]{0,80}(?:release[- ]gated|not yet)|paid billing is (?:switched on|still in acceptance)|enabled billing environment|paid plans are not yet/i.test(text),
+    `${idFor(file)}: carries a withdrawn billing release warning`);
+}
 check(
   chargesPage.includes('Execution evidence determines whether Liskov may settle a managed final charge.'),
   'charge task does not say what authorizes managed settlement',
@@ -1046,8 +1051,6 @@ check(
   /included deregistration[\s\S]{0,320}no\s+deregistration was submitted/i.test(chargesPage),
   'charge task does not distinguish included zero from no submitted deregistration',
 );
-check(!/^## Stripe checkout succeeded/m.test(accountFundingPage), 'troubleshooting contains a customer Stripe checkout procedure');
-check(accountFundingPage.includes('do not change this release boundary'), 'troubleshooting lets configured Stripe state imply customer availability');
 check(
   /accepted execution report/i.test(outcomesPage),
   'outcome page does not name accepted execution reports as the consumption driver',
@@ -2052,16 +2055,16 @@ check(
   'entry route: the GitHub journey does not separate the spend mutation from a green build',
 );
 check(
-  /release-gated/.test(entryRouteGithubPage) && /already-available Service Credits/.test(entryRouteGithubPage),
-  'entry route: the GitHub journey does not state the existing-credit funding prerequisite',
+  /service-credits\.md#add-service-credits/.test(entryRouteGithubPage),
+  'entry route: the GitHub journey does not state the Service Credit prerequisite',
 );
 
 for (const [fileId, required] of Object.entries({
-  'get-started/choose-your-path': ['Marketplace', 'GitHub', 'Release-gated v1', 'customer add-funds'],
-  'get-started/set-up-liskov': ['read', 'release-gated', 'Available', 'Reserved'],
+  'get-started/choose-your-path': ['Marketplace', 'GitHub', 'Release-gated v1', 'service-credits.md#add-service-credits'],
+  'get-started/set-up-liskov': ['read', 'Available', 'Reserved', 'service-credits.md#add-service-credits', 'change-plan.md'],
   'get-started/marketplace': ['Release-gated v1', 'engineering acceptance', 'not supported customer paths'],
   'marketplace/uptime-prober': ['Release-gated v1', 'engineering acceptance', 'not a supported customer offering'],
-  'organizations/service-credits': ['read-only', 'Customer funding is release-gated', 'payment details'],
+  'organizations/service-credits': ['read-only', 'Add funds', 'before tax'],
   'organizations/change-plan': [
     'owner or admin', '**Monthly** or **Annual**', 'before confirming without changing the subscription',
     'provider amounts and effective dates', 'A zero charge is a quoted amount', 'treat it as unknown',
@@ -2125,7 +2128,7 @@ for (const [fileId, required] of Object.entries({
   'build/artifacts-provenance': ['reusable GitHub pin action requires `none`', 'complete path is not supported today'],
   'troubleshooting/account-funding': [
     'Signing in opened a new, empty account',
-    'There is no supported customer checkout',
+    'A plan or funding control is unavailable',
     'Service Credit reads disagree',
     'subscription_intent_conflict',
     'subscription_outcome_uncertain',
@@ -2149,10 +2152,9 @@ for (const [fileId, required] of Object.entries({
 }
 
 for (const [pattern, message] of [
-  [/\| Service Credit balance, reservation, and ledger reads \| v1; read-only surfaces are supported/, 'capability matrix omits supported read-only Service Credit surfaces'],
-  [/\| Stripe USD checkout and Service Credit issuance \| Release-gated v1;/, 'capability matrix does not gate Stripe funding'],
-  [/\| Console plan-change preview and confirmation \| Release-gated v1\./, 'capability matrix does not gate Console plan changes'],
-  [/\| Paid subscription activation \| Release-gated;/, 'capability matrix does not gate paid subscription activation'],
+  [/\| Service Credit balance, reservation, and ledger reads \| v1; read-only surfaces/, 'capability matrix omits supported read-only Service Credit surfaces'],
+  [/\| Service Credit purchases by card \| v1;/, 'capability matrix omits Service Credit purchases'],
+  [/\| Plan changes in the Console \| v1;/, 'capability matrix omits Console plan changes'],
   [/\| Curated first-party Marketplace launch \| Release-gated v1;/, 'capability matrix does not gate Marketplace launch'],
   [/\| Uptime Prober \| Release-gated v1;/, 'capability matrix does not gate Uptime Prober'],
   [/\| Organization-gated processor record in Console \| v1;[^\n]+Enterprise \|/, 'capability matrix omits the released processor record or its Enterprise boundary'],
@@ -2167,8 +2169,10 @@ for (const [pattern, message] of [
 const planChangeContract = JSON.parse(readFileSync(join(root, 'fixtures/liskov-plan-change-contract.json'), 'utf8'));
 check(planChangeContract.schema === 'proof.liskov.docs-plan-change-contract.v1' &&
   planChangeContract.decision === 'ADR-0142' &&
-  planChangeContract.availability === 'release-gated' && planChangeContract.rolloutEvidence === null,
-  'plan-change source map must keep deployed acceptance pending');
+  planChangeContract.availability === 'v1' &&
+  /^[0-9a-f]{40}$/u.test(planChangeContract.rolloutEvidence?.liskovRsCommit ?? '') &&
+  planChangeContract.rolloutEvidence.observedOn === '2026-12-20',
+  'plan-change source map must pin its production evidence');
 for (const [packet, repo] of [
   ['BKLG-20260926-7vk0', 'liskov-rs'], ['BKLG-20260926-ubwu', 'liskov-rs'],
   ['BKLG-20260926-7lg2', 'liskov-ui'], ['BKLG-20260926-80y2', 'liskov-ui'],
@@ -2187,9 +2191,6 @@ check(JSON.stringify(planPreview.requestFields) === JSON.stringify(['planId', 'i
   reviewedFields.every((field) => planPreview.responseFields.includes(field)) &&
   JSON.stringify(planConfirm.requestFields) === JSON.stringify([...reviewedFields, 'acknowledgement']),
   'plan-change confirmation must bind the reviewed target, digest, and replay key');
-for (const file of files.filter((file) => idFor(file).startsWith('get-started/'))) {
-  check(!readFileSync(file, 'utf8').includes('change-plan'), `${idFor(file)} links to the gated Change plan flow`);
-}
 
 // BKLG-20261013-usew extends k3fe (ADR-0062): both new V4 imports and
 // publications are withdrawn. Keep the capability rows and the reused
@@ -3577,8 +3578,8 @@ if (errors.length > 0) {
 
 console.log(`Liskov docs checks passed: ${files.length} pages, ${redirectSources.size} redirects, fixtures and retrieval map verified.`);
 
-// BKLG-20260904-1s9e: pause copy must preserve the customer release gate.
+// BKLG-20260904-1s9e: the Checkout pause copy stays.
 const checkoutPausePage = readFileSync(new URL("../docs/liskov/troubleshooting/account-funding.md", import.meta.url), "utf8");
-for (const literal of ["checkout_admission_disabled", "stripe_webhook_not_configured", "Previously paid purchases", "release gate"]) {
+for (const literal of ["checkout_admission_disabled", "stripe_webhook_not_configured", "Previously paid purchases"]) {
   if (!checkoutPausePage.includes(literal)) throw new Error(`Checkout pause contract missing: ${literal}`);
 }

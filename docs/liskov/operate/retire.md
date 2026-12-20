@@ -37,9 +37,8 @@ the usual safety and funding checks.
 
 Retirement is a permanent change, and existing jobs and charges still have to
 close. Preview each Application you no longer need before confirming below.
-If an adequate plan/payment state is available in an enabled billing
-environment, restoring it can also clear the cap refusal; customer paid-plan
-activation remains [release-gated](../reference/capabilities.md). See
+[Moving to a plan with a higher limit](../organizations/change-plan.md) also
+clears the cap refusal. See
 [the cap-refusal troubleshooting steps](../troubleshooting/billing-retirement.md#organization-is-over-its-application-cap)
 for the count and verification path.
 
@@ -171,7 +170,7 @@ of a zero gate, as described above.
 this Application. Open reserves, review holds, released reserves, and
 organization charges that name no Application are not part of it. For the
 difference from the list's 30-day figure, see
-[Read USD Service Credits](../organizations/service-credits.md#spend-on-the-applications-pages).
+[USD Service Credits](../organizations/service-credits.md#spend-on-the-applications-pages).
 
 **Not reported** is different from zero:
 

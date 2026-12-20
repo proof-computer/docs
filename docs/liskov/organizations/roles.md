@@ -18,7 +18,7 @@ current Liskov permission model.
 | **Maintainer** | Manage broader Application configuration and lifecycle decisions. |
 | **Operator** | Monitor and perform supported operational actions. |
 | **Spender** | Confirm permitted actions that create a customer financial commitment. |
-| **Admin** | Manage organization settings and members; plan and funding controls remain release-gated. |
+| **Admin** | Manage organization settings, members, the plan, and funding. |
 
 These roles are **not a ladder**. Reading the table top to bottom looks like
 increasing power and it is not: an operator cannot preview policy source or

@@ -11,15 +11,12 @@ Application's effective policy and the organization's customer controls.
 
 ## Customer money model
 
-USD Service Credits are the account unit. Liskov supports read-only views of
-available, reserved, used, and transaction history in USD. It shows the
+USD Service Credits are the account unit. Liskov shows available, reserved,
+used, and transaction history in USD. It shows the
 per-job cap you authored and the reserve a run opens, reserves bounded credit,
-settles a final charge from evidence, and releases unused reserve for
-eligible, already-funded organizations.
-
-Customer Stripe checkout and issuance of new Service Credits remain
-release-gated. Internal first-party acceptance uses an existing pre-funded
-organization; it does not prove that customer funding is available.
+settles a final charge from evidence, and releases unused reserve. You
+[add Service Credits](../organizations/service-credits.md#add-service-credits)
+by card through Stripe.
 
 You do not:
 
@@ -72,6 +69,6 @@ internal signer or custody commands. The managed no-report rule does not apply
 to self-custody: ACU movement remains immutable chain accounting, never an ACU
 refund or reversal invented by Liskov.
 
-See [Read USD Service Credits](../organizations/service-credits.md) and
+See [USD Service Credits](../organizations/service-credits.md) and
 [Per-job caps, reserves, and final charges](../organizations/charges.md) for
 tasks.

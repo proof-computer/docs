@@ -20,9 +20,7 @@ Steps 1–5 spend nothing: installing, building, validating, creating the
 Application, binding its source, and running the GitHub workflow create no job
 and reserve no Service Credits. **Publishing in step 6 is the mutation**: it
 commits an effective policy and starts a deployment that draws on your
-organization's already-available Service Credits. Customer checkout and new
-Service Credit issuance are release-gated, so there is no supported way to add
-funds first. A green workflow is a built artifact, not a running Application.
+organization's available Service Credits. A green workflow is a built artifact, not a running Application.
 :::
 
 ## Before you begin
@@ -34,8 +32,8 @@ Complete [Set up Liskov](./set-up-liskov.md). You need:
   source binding in step 4 (a maintainer cannot bind or retarget source);
 - Node.js 22 or later, and pnpm `10.33.0` (the starter pins it through
   `packageManager`; `corepack enable` provides it); and
-- enough already-available Service Credits for the starter's per-job spend
-  before you reach step 6.
+- enough available [Service Credits](../organizations/service-credits.md#add-service-credits)
+  for the starter's per-job spend before you reach step 6.
 
 Repository checks take as long as your project build. Processor acceptance and
 runtime startup are external waits with no fixed duration.

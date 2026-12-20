@@ -1,8 +1,12 @@
 {
   "schema": "proof.liskov.docs-plan-change-contract.v1",
   "decision": "ADR-0142",
-  "availability": "release-gated",
-  "rolloutEvidence": null,
+  "availability": "v1",
+  "rolloutEvidence": {
+    "observedOn": "2026-12-20",
+    "journey": "Free to Developer, monthly",
+    "liskovRsCommit": "5c5dae948d4eaf4fdb07789e7e36995114ff4a40"
+  },
   "prerequisites": {
     "BKLG-20260926-7vk0": {
       "repo": "liskov-rs",
