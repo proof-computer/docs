@@ -65,6 +65,8 @@ boundary. The accepted behavior, including skips, pause, and the absence of
 catch-up runs, is in the
 [Manifest V5 reference](../reference/manifest-v5.md#interval).
 
+An interval or once job that finishes before its window ends is finished, and Liskov buys no replacement; see [When a job finishes before its window ends](../concepts/replacement-custody.md#when-a-job-finishes-before-its-window-ends-release-gated).
+
 When it is released, the Console Coverage card and
 `proof liskov application execution show` read the same schedule from Liskov
 and state one of:

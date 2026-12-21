@@ -2938,6 +2938,58 @@ check(bootstrapStallCapability.includes('Release-gated v1')
   && bootstrapStallCapability.includes('not a supported customer capability yet'),
   'bootstrap stall capability row promotes availability or drops the release gate');
 
+// BKLG-20261219-zfad: ADR-0335. An early finished-run report stays
+// release-gated. The two Activity sentences are the shipped liskov-activity
+// vectors. The capability row for replace-after-failure stays on
+// capabilities.md and is not restated here.
+const earlyFinishHeading = '### When a job finishes before its window ends (release-gated)\n';
+const earlyFinishConcept = firstContactRecoveryPage.split(earlyFinishHeading)[1]
+  ?.split('\nThe core distinction is simple:')[0] ?? '';
+const earlyFinishNormalized = earlyFinishConcept.replace(/\*\*/g, '').replace(/\s+/g, ' ');
+const finishedRunSentence = 'The job finished before its window ended. A replacement is starting.';
+const replacementPausedSentence = 'The job has stopped on three attempts in a row. Automatic replacement is paused until a job stays up for an hour or the Application is published again.';
+check(earlyFinishConcept.includes('release-gated'),
+  'early-finish section loses release-gated');
+check(earlyFinishNormalized.includes(finishedRunSentence),
+  'early-finish section loses the finished-run replacement sentence');
+check(earlyFinishNormalized.includes(replacementPausedSentence),
+  'early-finish section loses the three-attempt pause sentence');
+check(earlyFinishNormalized.includes('signed a healthy check-in and no fatal')
+  && earlyFinishNormalized.includes('shows the rest of the window as unused')
+  && earlyFinishNormalized.includes('omits lost-contact events')
+  && earlyFinishNormalized.includes('signed fatal')
+  && earlyFinishNormalized.includes('Liskov buys no replacement on either schedule'),
+  'early-finish section loses the interval and once statement');
+check(earlyFinishNormalized.includes('two minutes without check-ins')
+  && earlyFinishNormalized.includes('Liskov replaces the job')
+  && earlyFinishNormalized.includes('takes its own reserve for the rest of the window')
+  && earlyFinishNormalized.includes('After Ready, the count restarts after an hour of contact')
+  && earlyFinishNormalized.includes('within two minutes of the registered window end')
+  && earlyFinishNormalized.includes('Reaching Ready does not restart the count by itself')
+  && earlyFinishNormalized.includes('During startup, the count restarts on a successful start or a publish'),
+  'early-finish section loses the continuous statement');
+check(bootstrapStallNormalized.includes('two minutes when Acurast has reported that the job finished'),
+  'bootstrap stall section omits the two-minute finished-job case');
+check(!/stays silent for five minutes\./.test(bootstrapStallConcept),
+  'bootstrap stall section still says a startup stall always needs five minutes');
+check(firstContactRecoveryPage.replace(/\s+/g, ' ').includes('does not wait for its scheduled end'),
+  'replacement custody still says a continuous job that exits waits for its scheduled end');
+check(deploymentTroubleshootingPage.replace(/\s+/g, ' ').includes('does not wait for that scheduled end'),
+  'deployment troubleshooting still says a continuous job that exits waits for its scheduled end');
+const schedulesUpdatesPage = readFileSync(join(docsRoot, 'configure/schedules-updates.md'), 'utf8');
+check(schedulesUpdatesPage.includes('finishes before its window ends is finished, and Liskov buys no replacement')
+  && schedulesUpdatesPage.includes('#when-a-job-finishes-before-its-window-ends-release-gated'),
+  'fixed-interval section loses the early-finish link');
+check(deploymentTroubleshootingPage.includes('## A job keeps being replaced')
+  && deploymentTroubleshootingPage.includes('exits by design')
+  && deploymentTroubleshootingPage.includes('startup fails')
+  && deploymentTroubleshootingPage.includes(replacementPausedSentence),
+  'deployment troubleshooting loses the repeated-replacement entry');
+check(/From SDK version 0\.3\.40, the first health check-in is sent as soon as startup succeeds/.test(runtimeSdkReferencePage)
+  && runtimeSdkReferencePage.includes('A positive `initialDelayMs` delays it.')
+  && runtimeSdkReferencePage.includes('This timing stays release-gated.'),
+  'runtime SDK reference omits the release-gated immediate first health check-in');
+
 // BKLG-20261020-fhse: ADR-0241/0242 prepare a contract, not a live capability.
 // The researched owner SHA is evidence of the source boundary only. Promotion
 // belongs to a separate release review with production evidence for each mode.

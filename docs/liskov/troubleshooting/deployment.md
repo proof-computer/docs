@@ -136,7 +136,12 @@ pointer: use at least 60 seconds for `durationMs`, at most one hour for
 ## Runtime failure after contact
 
 The first public policy waits to scheduled end rather than automatically
-registering a fresh job on runtime failure. Check signed fatal/contact evidence,
+registering a fresh job on runtime failure. A continuous job whose process
+has ended does not wait for that scheduled end. That replacement is
+release-gated. See
+[When a job finishes before its window ends](../concepts/replacement-custody.md#when-a-job-finishes-before-its-window-ends-release-gated).
+
+Check signed fatal/contact evidence,
 external Acurast execution evidence, and scheduled end. A failure can remain
 **In progress** and non-actionable while Liskov waits for honest terminal facts.
 
@@ -189,6 +194,17 @@ already says "Runtime contact lost", that label stays and the overlay does
 not replace it. Publishing the Application again, or a runtime that starts
 successfully, clears that pause. The recovery creates no customer Hold. See
 [replacement custody](../concepts/replacement-custody.md#bootstrap-stall-in-retained-v5-jobs-release-gated).
+
+## A job keeps being replaced
+
+This case is release-gated. Do not rely on it for a customer Application yet.
+
+Check whether the program exits by design. A task that is meant to finish
+belongs on an interval or a once schedule. In a continuous schedule, keep the
+process running. If the program is meant to keep running, check whether
+startup fails. The limit sentence appears in Activity, and on
+[When a job finishes before its window ends](../concepts/replacement-custody.md#when-a-job-finishes-before-its-window-ends-release-gated):
+"The job has stopped on three attempts in a row. Automatic replacement is paused until a job stays up for an hour or the Application is published again."
 
 ## Execution report was not filed
 
