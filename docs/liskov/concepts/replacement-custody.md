@@ -50,8 +50,10 @@ ambiguous nonzero gate into “complete.”
 
 Launch retries are bounded by policy and surfaced through the Action Plan.
 Runtime replace-after-failure is not enabled in the first public capability
-set; v1 waits for scheduled end. This avoids hiding repeated spend or creating
-unbounded replacement loops.
+set. A continuous job whose process has ended does not wait for its scheduled
+end; the release-gated section below replaces it, and each replacement stays
+bounded. Other runtime failures still wait for scheduled end. This avoids
+hiding repeated spend or creating unbounded replacement loops.
 
 ### Finalized chain failure (internal, release-gated)
 
@@ -128,7 +130,8 @@ healthy; repeatedly republishing the Application does not establish that proof.
 ### Bootstrap stall in retained V5 jobs (release-gated)
 
 The accepted retained V5 behavior replaces a runtime that was contacted,
-never became Ready, and then stays silent for five minutes. A replacement
+never became Ready, and then stays silent for five minutes, or for two
+minutes when Acurast has reported that the job finished. A replacement
 that also stops responding is replaced again in the same window. Liskov
 first requires a verified contact elsewhere in its fleet within the previous
 two minutes. If that ingest check is unproven, recovery waits without
@@ -174,6 +177,34 @@ customer Application yet.
 
 Check Activity and Coverage for the recovery reason, then verify output from
 the successor workload.
+
+### When a job finishes before its window ends (release-gated)
+
+Acurast reports that a job's process ended. That report does not say that
+your program worked. Liskov shows a run as healthy only from its signed
+check-ins. This behavior remains
+[release-gated](../reference/capabilities.md); do not rely on it for a
+customer Application yet.
+
+For an interval or once schedule, the run is finished. When it signed a
+healthy check-in and no fatal, Coverage shows the rest of the window as
+unused and Activity omits lost-contact events. A run with no signed healthy
+check-in, or with a signed fatal, keeps the ordinary unhealthy or fatal
+treatment. Liskov buys no replacement on either schedule.
+
+For a continuous schedule, after that report and two minutes without
+check-ins, Liskov replaces the job. Activity says "The job finished before its window ended. A replacement is starting."
+Replacements stop after three in a row. Activity then says "The job has stopped on three attempts in a row. Automatic replacement is paused until a job stays up for an hour or the Application is published again."
+After Ready, the count restarts after an hour of contact, when the last
+check-in is within two minutes of the registered window end, or when you
+publish again. Reaching Ready does not restart the count by itself. During
+startup, the count restarts on a successful start or a publish.
+
+Each replacement takes its own reserve for the rest of the window, within
+your spend limits and launch pacing.
+
+Give a task that is meant to finish an interval or a once schedule. In a
+continuous schedule, keep the process running.
 
 The core distinction is simple: policy describes allowed intent; evidence
 describes what actually happened.

@@ -175,7 +175,7 @@ is release-gated. See [Capabilities and limits](./capabilities.md).
 | `logging.mode` | `background` by default; also `required` or `off`. |
 | `logging.earlyBufferMaxRecords` | Default 100 in-memory early records. |
 | `logging.spoolMode` | `auto`, `disk`, or `memory`. |
-| `runtimeHealth` | Optional interval, initial delay, and send-timeout overrides. |
+| `runtimeHealth` | Optional interval, initial delay, and send-timeout overrides. From SDK version 0.3.40, the first health check-in is sent as soon as startup succeeds. A positive `initialDelayMs` delays it. This timing stays release-gated. |
 | `diagnostics` | Local callback for redacted SDK events. |
 
 Transport, clock, environment, identity, randomness, and timer injection
