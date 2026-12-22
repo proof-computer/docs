@@ -425,12 +425,12 @@ the other allow and exclude criteria and with an exact `processorSelection`.
 
 At the final placement check Liskov reads its newest measurement of whether
 the processor accepts an inbound connection. The processor matches only when
-that measurement found IPv6 reachable and was taken no more than 90 days
-before the check. Those 90 days are a fixed part of the contract. They do not
+that measurement found IPv6 reachable and was taken no more than 120 days
+before the check. Those 120 days are a fixed part of the contract. They do not
 depend on how long Liskov keeps measurements.
 
 A processor does not match when Liskov has not measured it, when its newest
-measurement is expired or older than 90 days, when it advertised no IPv6
+measurement is expired or older than 120 days, when it advertised no IPv6
 address, when the result was anything other than reachable, or when the
 measurement itself could not be made. An unmeasured processor never matches
 this `allow` rule, the same way an unlocated processor never matches a country
@@ -444,7 +444,7 @@ registration. On the placement-refusals read, the observation's
 would qualify.
 
 A matching processor accepted a connection over IPv6 from one measurement
-point within 90 days. Two matching processors can each be dialed. Liskov
+point within 120 days. Two matching processors can each be dialed. Liskov
 does not prove that a given pair connected, and it relays nothing. The
 application authenticates its peers with the job keys published on chain.
 Direct transfer is an optimization over a durable copy, never a replacement

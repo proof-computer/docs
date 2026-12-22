@@ -335,6 +335,21 @@
       "text": "The names of the per-candidate refusal reasons are unavailable."
     },
     {
+      "id": "inbound-reachability-placement-bound",
+      "page": "reference/manifest-v6",
+      "text": "taken no more than 120 days before the check. Those 120 days are a fixed part of the contract. They do not depend on how long Liskov keeps measurements."
+    },
+    {
+      "id": "inbound-reachability-stale-bound",
+      "page": "reference/manifest-v6",
+      "text": "expired or older than 120 days"
+    },
+    {
+      "id": "inbound-reachability-dial-bound",
+      "page": "reference/manifest-v6",
+      "text": "from one measurement point within 120 days"
+    },
+    {
       "id": "ssh-login-user",
       "page": "operate/private-ingress-v6",
       "text": "The login user is `root`."
