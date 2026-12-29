@@ -2073,7 +2073,7 @@ for (const [fileId, required] of Object.entries({
   ],
   'get-started/github': ['Manifest V5', 'retained-v5-starter', 'v1.2.4', 'source-binding set', 'Pinned hello-liskov: ipfs://', 'Proof', 'only non-personal organization', 'application execution show'],
   'operate/proof-chain': ['GitHub OIDC', 'policy digest', 'runtime instance'],
-  'operate/verify-job-keys': ['Preview', 'per application release', 'many consecutive jobs', '5447854', '5447858', '81eb8a4001c87f381e100cf7bd1013087e300e9f554c91f090997ad629e585ae', 'execution show', jobProvenanceVersion],
+  'operate/verify-job-keys': ['Preview', 'per application release', 'many consecutive jobs', '5447854', '5447858', '81eb8a4001c87f381e100cf7bd1013087e300e9f554c91f090997ad629e585ae', 'execution show', jobProvenanceVersion, 'public read', 'If-None-Match', 'label set by publisher'],
   'operate/processors': ['your org', 'whole fleet', 'Enterprise', 'storageBytes', 'read-only', 'not-found', 'Redaction and missing data are not the same state'],
   'troubleshooting/deployment': ['Normal waiting', 'Needs action', 'decision-id', 'processorAtMatchCap', 'authoringFault'],
   'troubleshooting/execution-coverage': [
@@ -2110,7 +2110,8 @@ for (const [fileId, required] of Object.entries({
   'reference/runtime-sdk': ['LiskovRuntimeContext', 'network.geolocation.status', 'runtime_context_nonce_replayed', 'runtime_context_rate_limited'],
   'reference/capabilities': ['Job runtime context', 'diagnostic readback', 'Release-gated v1', 'Preview', 'Internal', 'Not v1', 'Encrypted JavaScript payload delivery', 'Private customer code inside Cargo images'],
   'reference/cli': ['0.13.0', 'application logs APP_REF', '1–500', 'runtime-ssh', 'exits zero', '--organization', 'organizationContext.sessionDefault', 'ssh APP', 'operator-key', 'withdrawn-key',
-    'application vars list APP_REF', 'application vars set APP_REF NAME VALUE', 'application vars unset APP_REF NAME'],
+    'application vars list APP_REF', 'application vars set APP_REF NAME VALUE', 'application vars unset APP_REF NAME',
+    'application verification show APP_REF', 'application verification publish APP_REF', 'application verification unpublish APP_REF'],
   'reference/manifest-v4': ['deprecated_manifest_field', 'profileId', 'sinkName', 'future schema', 'durationMs', '60000', 'maxStartDelayMs', '3600000'],
   'reference/statuses-actions-errors': [
     'processorAtMatchCap',
@@ -2165,6 +2166,21 @@ for (const [pattern, message] of [
 ]) {
   check(pattern.test(capabilitiesPage), message);
 }
+
+// BKLG-20261121-azof: the preview row names the public read and the publish
+// commands, and it stays Preview.
+const jobKeyCapabilityRow = capabilitiesPage.split('\n').find((line) => line.startsWith('| Verify a job\'s signing key, artifact and processor attestation from public Acurast data |')) ?? '';
+check(jobKeyCapabilityRow.includes('Preview'), 'job-key capability row lost Preview');
+for (const token of ['public read', 'application verification show', 'application verification publish', 'application verification unpublish', '`0.20.0`']) {
+  check(jobKeyCapabilityRow.includes(token), `job-key capability row omits ${token}`);
+}
+check(!jobKeyCapabilityRow.includes('serves no public endpoint'), 'job-key capability row still says Liskov serves no public endpoint');
+for (const command of ['application verification show APP_REF', 'application verification publish APP_REF', 'application verification unpublish APP_REF']) {
+  const row = cliPage.split('\n').find((line) => line.includes(`\`${command}\``) || line.startsWith(`| \`${command}`)) ?? '';
+  check(row.includes('Preview') && row.includes('`0.20.0`'), `CLI page row for ${command} lost Preview or CLI 0.20.0`);
+}
+check(cliPage.includes('Organization admin only'), 'CLI page omits the verification admin rule');
+check(cliPage.includes('Without `--yes` it is a dry run'), 'CLI page omits the verification dry-run rule');
 
 const planChangeContract = JSON.parse(readFileSync(join(root, 'fixtures/liskov-plan-change-contract.json'), 'utf8'));
 check(planChangeContract.schema === 'proof.liskov.docs-plan-change-contract.v1' &&
@@ -3536,6 +3552,9 @@ for (const [, code] of v6RefusalRows) {
   for (const token of ['5447854', '5447858', 'extrinsic 68', '81eb8a4001c87f381e100cf7bd1013087e300e9f554c91f090997ad629e585ae', 'per application release', 'many consecutive jobs', ':::info Preview']) {
     check(page.includes(token), `verify-job-keys omits ${token}`);
   }
+  // BKLG-20261121-azof: the public-read section replaced the no-endpoint sentence.
+  check(!page.includes('serves no public endpoint'), 'verify-job-keys still says Liskov serves no public endpoint');
+  check(!capabilitiesPage.includes('serves no public endpoint'), 'capabilities still says Liskov serves no public endpoint');
   // BKLG-20261121-stdj: the page tells a publisher to pin the launch account.
   const pinHeading = "## Pin the application's launch account";
   const pinStart = page.indexOf(pinHeading);
@@ -3622,6 +3641,7 @@ for (const [, code] of v6RefusalRows) {
     const content = readFileSync(file, 'utf8');
     const defaultPath = id === 'get-started/github' ? content.replace(publisherPreview, '') : content;
     check(!defaultPath.includes('verify-job-keys'), `${id} links job-key verification from the default Get started path`);
+    check(!content.includes('verification publish'), `${id} mentions verification publish`);
   }
 }
 
