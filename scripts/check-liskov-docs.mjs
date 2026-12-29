@@ -2175,12 +2175,34 @@ for (const token of ['public read', 'application verification show', 'applicatio
   check(jobKeyCapabilityRow.includes(token), `job-key capability row omits ${token}`);
 }
 check(!jobKeyCapabilityRow.includes('serves no public endpoint'), 'job-key capability row still says Liskov serves no public endpoint');
+const verificationRows = {};
 for (const command of ['application verification show APP_REF', 'application verification publish APP_REF', 'application verification unpublish APP_REF']) {
   const row = cliPage.split('\n').find((line) => line.includes(`\`${command}\``) || line.startsWith(`| \`${command}`)) ?? '';
   check(row.includes('Preview') && row.includes('`0.20.0`'), `CLI page row for ${command} lost Preview or CLI 0.20.0`);
+  verificationRows[command] = row;
 }
-check(cliPage.includes('Organization admin only'), 'CLI page omits the verification admin rule');
-check(cliPage.includes('Without `--yes` it is a dry run'), 'CLI page omits the verification dry-run rule');
+// BKLG-20261121-azof: show is a member read and writes nothing, so the admin
+// and dry-run rules belong on the two mutation rows only.
+for (const command of ['application verification publish APP_REF', 'application verification unpublish APP_REF']) {
+  const row = verificationRows[command];
+  check(row.includes('Organization admin only'), `CLI page row for ${command} omits the verification admin rule`);
+  check(row.includes('Without `--yes` it is a dry run'), `CLI page row for ${command} omits the verification dry-run rule`);
+}
+const publishRow = verificationRows['application verification publish APP_REF'];
+const unpublishRow = verificationRows['application verification unpublish APP_REF'];
+// BKLG-20261121-azof: republish keeps the handle (liskov-rs 1843d1ec
+// change_publication; CLI 0.20.0 formatPreview). A new handle follows unpublish.
+check(
+  publishRow.includes('the handle and link stay the same') &&
+    publishRow.includes('only the label can change') &&
+    !publishRow.includes('gives a new handle') &&
+    !publishRow.includes('stops working'),
+  'CLI page publish row says republishing replaces the public link',
+);
+check(
+  unpublishRow.includes('Publishing again after `unpublish` gives a new handle and a new link'),
+  'CLI page unpublish row omits the new handle after unpublish',
+);
 
 const planChangeContract = JSON.parse(readFileSync(join(root, 'fixtures/liskov-plan-change-contract.json'), 'utf8'));
 check(planChangeContract.schema === 'proof.liskov.docs-plan-change-contract.v1' &&
