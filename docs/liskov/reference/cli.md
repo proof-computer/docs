@@ -180,6 +180,9 @@ nonzero.
 | `application import --github OWNER/REPO:PATH@REF --server-fetch` | Closed for Manifest V4 with the same refusal; fetching from GitHub does not bypass it. |
 | `application set-repository APP_REF OWNER/REPO` | Preview by default; `--yes` confirms. A confirmed change is refused with `v4_publication_disabled`, and nothing changes, for an Application whose draft is still a Manifest V4. |
 | `application rename APP_REF DISPLAY_NAME` | Preview by default; `--yes` confirms. |
+| `application verification show APP_REF` | Preview. Any member of the organization can read the current handle and public URL. The command writes nothing, so it has no `--yes`. Available in `@proof-computer/proof-cli-liskov` `0.20.0` and later. |
+| `application verification publish APP_REF [--label TEXT] [--yes]` | Preview. Organization admin only. Without `--yes` it is a dry run and changes nothing. With `--yes`, on an application that is already published, the handle and link stay the same and only the label can change. `--label TEXT` sets the label the public record shows; `--clear-label` removes it; the two cannot be combined. Available in `@proof-computer/proof-cli-liskov` `0.20.0` and later. |
+| `application verification unpublish APP_REF [--yes]` | Preview. Organization admin only. Without `--yes` it is a dry run and changes nothing. With `--yes` it withdraws the public link. Publishing again after `unpublish` gives a new handle and a new link. Available in `@proof-computer/proof-cli-liskov` `0.20.0` and later. |
 
 The older `application publish` route is closed for Manifest V4, including
 its preflight. Use `application policy publish` for retained V5.

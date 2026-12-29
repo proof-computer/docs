@@ -1,6 +1,6 @@
 ---
 title: Verify a job's signing key without Liskov
-description: Check a job's signing key, artifact, and processor attestation from public Acurast data, with no Liskov account.
+description: Check a job's signing key, artifact, and processor attestation from public Acurast data, and read Liskov's public view for a published application, with no Liskov login.
 ---
 
 # Verify a job's signing key without Liskov
@@ -8,7 +8,7 @@ description: Check a job's signing key, artifact, and processor attestation from
 A Liskov application can sign its outputs with the job's Ed25519 key. Someone who never logs in to Liskov can still check three public facts: that key was published for this job, the job registered the artifact you expect, and the processor that published the key presented a certificate chain at onboarding.
 
 :::info Preview
-This is a public preview recipe, open to anyone. It runs on an Acurast archive node, Google's attestation roots, and an IPFS gateway. Liskov does not operate those, and it does not control Acurast's storage layout. Liskov serves no public endpoint for the facts only Liskov can state. The recipe is not a v1 Liskov service.
+This is a public preview recipe, open to anyone. It runs on an Acurast archive node, Google's attestation roots, and an IPFS gateway. Liskov does not operate those, and it does not control Acurast's storage layout. The facts only Liskov can state are served by [its public read](#check-with-liskovs-public-read) for a published application. The chain recipe is not a v1 Liskov service.
 :::
 
 ## What you need
@@ -78,9 +78,86 @@ The attested key is the account that signed the acknowledgement in step 1. The a
 | 2. Artifact | The registered script is the artifact whose digest you were given. | [That the launch account belongs to this application](#pin-the-applications-launch-account). |
 | 3. Processor | The processor account presented a certificate chain at onboarding, and that account signed step 1. | Which of an application's keys are current. |
 
-Those three are Liskov's claims. Liskov serves no public endpoint for them. Whether a key is current is Liskov's view, as of a stated time, on a read Liskov has not published here.
+Those three are Liskov's claims, served by its public read ([Check with Liskov's public read](#check-with-liskovs-public-read)) for a published application. Whether a key is current is Liskov's view, as of a stated time.
 
 The chain cannot show that the job key was created inside a hardware boundary. For the job in the worked example, the honest statement is: signed by the key that attested processor 5FKoK8FcjEouy12D2LcJWxZU7TM6YYh6BRqQLqU8CkyR4MqX published for this job on chain; the key is held by Acurast's processor app, not hardware-attested.
+
+## Check with Liskov's public read
+
+The chain recipe above checks a key, an artifact, and a processor attestation from public Acurast data. This section is a second route. It asks Liskov, for a published application, about the policy, the launch account, and whether a key is current. It does not replace the chain recipe.
+
+An organization admin publishes the record with the commands in [Authoring and publication](../reference/cli.md#authoring-and-publication). Until an application is published, every lookup below answers the same 404.
+
+The reads are unauthenticated `GET`s under `https://console.liskov.proof.computer/api/public/v1/job-verification/`. That host is the CLI's default service URL. Each response sends `Access-Control-Allow-Origin: *` and does not use credentials, so a browser page can call them. A successful body is canonical JSON, and `stability` is `"preview"`.
+
+### Lookups
+
+- `{handle}/jobs` lists every job of that published application, newest acknowledgement first. Pending jobs, which have no validity window yet, come after the windowed jobs. The query is `from`, `until`, `cursor`, and `limit`. `limit` defaults to 50 and must be from 1 to 200. `cursor` is the keyset cursor from `nextCursor`. `from` and `until` are milliseconds and keep jobs whose validity window overlaps `[from, until)`. Any time filter leaves pending jobs out. When both bounds are set, `from` has to be earlier than `until`.
+- `jobs/{acurastJobNumber}` returns one job. The number is decimal digits.
+- `keys/{publicKey}` returns every job whose acknowledgement published that key. The key is hex, with or without a `0x` prefix. Send an even number of hex digits, at most 512. A key can appear on many jobs, because renewals of one release on one processor reuse it. See [One key per application release per processor](#one-key-per-application-release-per-processor).
+
+The handle is the `lpv_` value `application verification publish` prints.
+
+Every miss answers `404 {"error":"not_found"}`: an unknown handle, a withdrawn handle, an unpublished application, an unknown number or key, or a segment that is not a handle, a decimal job number, or hex. A 404 does not say which of these it was. A `limit` outside 1–200, a `from` that is not before `until`, or a `cursor` that does not decode answers `400 {"error":"invalid_query"}` with `Cache-Control: no-store`.
+
+### The record
+
+A `200` body has `schema` (`proof.liskov.public-job-verification.v1`), `stability` (`"preview"`), `lookup` (`handle`, `job`, or `key`), `liskovViewAsOfMs`, `recordDigest`, and `record`. `recordDigest` is bare hex. It covers `record` only, not `liskovViewAsOfMs`, so it stays the same while the facts do.
+
+For one published application, `record` holds:
+
+- `handle`
+- `publisherLabel`: `{text, setBy: "publisher", verified: false}`, or `null`. The text is a label set by publisher. It is not a verified identity.
+- `launchAccounts`: `{chain, address}` entries
+- `jobs`
+- `nextCursor`, on a handle list: the keyset cursor for the next page, or `null` on the last page. A job or key response omits `nextCursor`.
+
+When one response lists jobs from more than one published application, `handle` and `publisherLabel` on the record are null, the record's `launchAccounts` are the combined accounts, and each job carries its own `handle`, `publisherLabel`, and `launchAccounts`.
+
+Each job holds:
+
+- `acurastJobNumber`, `jobId`, `processorAddress`, and `status`
+- `jobPublicKeys`, omitted when the acknowledgement published none
+- `acknowledgement`, `registration`, `deregistration`, `predecessor`, and `successor`. A neighbour is `{acurastJobNumber}`, or `null`
+- `attestation`, with `liskovPlacementVerdict` beside the raw facts `asOfMs`, `expiresAtMs`, `readAt`, `window`, `coreCompatible`, `revocation`, `acurastMatch`, `notBeforeMs`, `notAfterMs`, and `pendingChange` when Liskov has one. `submission` is the processor's onboarding extrinsic as `{block, blockHash, extrinsicIndex, extrinsicHash}`, and it may also include `basis`, `eventIndex`, and `source`. `submission` is `null` when Liskov has not recorded that extrinsic
+- `policyDigest`, `artifactDigest`, and `artifactCid`
+- `statements`, the signed statements Liskov has stored for the job. This page does not check a statement
+- `validFromMs`, the acknowledgement's block time, or `null` while the job is pending
+- `scheduledEndMs` and `observedEndMs`
+- `validUntilMs`, the earlier of the ends that are set, or `null` when neither is set
+- `state`: `pending`, `current`, or `ended`, as of `liskovViewAsOfMs`
+
+`state` is `pending` when `validFromMs` is null, or when `liskovViewAsOfMs` is before `validFromMs`. It is `ended` when `validUntilMs` is set and `liskovViewAsOfMs` is at or after it. Otherwise it is `current`.
+
+### Re-read the chain coordinates
+
+The record names only coordinates it serves. The example script's inputs are `--acknowledgement-block` and `--registration-block`.
+
+- `acknowledgement.block` is the acknowledgement block. Pass it as `--acknowledgement-block` and the second search is skipped.
+- `attestation.submission`, when it is not `null`, is the onboarding extrinsic of step 3: `block`, `extrinsicIndex`, and `extrinsicHash`. The example script has no input for that block, so its third search still runs. Read that extrinsic at `block` when you want to skip the search yourself. When `submission` is `null`, the search is how the script finds the onboarding extrinsic.
+- `attestation.readAt.block` is the block where Liskov read the attestation.
+
+`registration` gives the extrinsic hash, the extrinsic index, and the block hash. It does not give the block number, so the script's first search still finds the registration block. Pass `--registration-block` when you already have that number.
+
+### Whether a key is current
+
+"Current" is Liskov's view, never a chain fact. A `pending` job satisfies neither rule.
+
+**Strict rule.** The key is current as of the latest response for it, a fresh `200` or a `304`, when that response lists at least one job with `state` of `"current"`.
+
+**Audit rule.** For an output signed at a trusted time T, accept the key only if some job it appears on has `validFromMs` less than or equal to T, and either T is before `validUntilMs`, or `validUntilMs` is `null` and T is at or before `liskovViewAsOfMs`.
+
+### Rate limit and caching
+
+Plan for at most 60 requests a minute per IP. Beyond that you may get `429 {"error":"rate_limited"}` with `Retry-After` (a number of seconds). Treat a `429` as slow down. It does not mean the key is invalid. A `429` is `Cache-Control: no-store`.
+
+A `200` and a `404` carry `Cache-Control: public, max-age=15`. A `200` carries `ETag: "<recordDigest>"`, quotes included. Send that value as `If-None-Match`. A match answers `304` with an empty body. A `304` means the facts are unchanged as of that response's `Date`. A `200` and a `304` also carry `Liskov-View-As-Of-Ms`, the clock `state` uses.
+
+Cache a key's record. Revalidate it with `If-None-Match`, no more often than the 15 second cache allows. Under the strict rule, the key is current as of the latest `200` or `304`.
+
+### What this public read still does not prove
+
+The policy digest, the launch account, and whether a key is current are Liskov's statements, served over HTTPS. The custody sentence in [What this does not prove](#what-this-does-not-prove) is unchanged.
 
 ## Pin the application's launch account
 
